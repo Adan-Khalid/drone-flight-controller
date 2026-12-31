@@ -7,6 +7,9 @@ proj_dir="hardware/kicad"
 out_dir="reports/kicad"
 mkdir -p "$out_dir"
 
+# KiCad does not add itself to PATH on Windows
+export PATH="$PATH:${KICAD_DIR:-${LOCALAPPDATA:-}/Programs/KiCad/10.0}/bin"
+
 shopt -s nullglob
 pro_files=("$proj_dir"/*.kicad_pro)
 if [ ${#pro_files[@]} -eq 0 ]; then

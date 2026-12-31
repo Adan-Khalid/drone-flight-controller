@@ -1,0 +1,7 @@
+(version 1)
+(rule "JLCPCB: plated through-hole to track 0.28 mm"
+  (constraint hole_clearance (min 0.28mm))
+  (condition "A.Type == 'Pad' && A.Pad_Type == 'Through-hole'"))
+(rule "JLCPCB: SMD pads on different nets 0.15 mm apart"
+  (constraint clearance (min 0.15mm))
+  (condition "A.Type == 'Pad' && B.Type == 'Pad' && A.Pad_Type == 'SMD' && B.Pad_Type == 'SMD' && A.Net != B.Net"))

@@ -1,9 +1,8 @@
-"""Finish the routed board: copper pours, silkscreen labels, zone fill.
+"""Finish the routed board: ground pours, stitching vias, silkscreen labels, zone fill.
 
-- Ground pours on both outer layers, ground plane on inner layer 1 (already there), a 5 V pour on
-  inner layer 2 that fills around the signals routed there.
-- Local pours on the battery-side power nets, so their current is not limited to the 0.4 mm tracks.
-- Silkscreen: a label next to every wire pad and connector, and the board name.
+- A ground pour on each outer layer, joined to the inner ground plane by stitching vias.
+- Copper-free circles for the screw heads.
+- Silkscreen: a name next to every wire pad and connector, the board name, and an arrow to the front.
 
 Run with KiCad's Python, from the repo root:
     "%LOCALAPPDATA%/Programs/KiCad/10.0/bin/python.exe" hardware/gen/finish_board.py
@@ -11,6 +10,7 @@ Run with KiCad's Python, from the repo root:
 
 from __future__ import annotations
 
+import math
 import sys
 from pathlib import Path
 
@@ -19,196 +19,162 @@ sys.path.insert(0, str(HERE))
 
 import pcbnew  # noqa: E402
 from board_common import PCB  # noqa: E402
+from build_board import MM, add_via, at, box, to_mm, zone  # noqa: E402
+from copper import FULL, KEEPOUTS, PLANES, POURS, STD  # noqa: E402
+from layout import ARROW, HALF, HOLE_XY, LABELS, PLACE, SOUTH_PADS  # noqa: E402
 
-MM = pcbnew.FromMM
-CX = CY = 100.0
-HALF = 18.0
-TEXT_H = 0.8          # silkscreen text height (the board's minimum rule)
+TEXT_H = 0.8            # silkscreen text height (the board's minimum rule)
+TEXT_W = 0.65
 TEXT_T = 0.15
-
-CONNECTOR_LABELS = {"J1": "ESC", "J3": "USB", "J4": "CAN", "J5": "TELEM1", "J6": "GPS1"}
-SWD_PADS = {"TP1", "TP2", "TP3", "TP4", "TP5", "TP6"}
-LOCAL_POURS = ["VBAT_IN", "VBAT", "+5V_REG"]   # battery-side nets, all inside the power corner
-
-
-def V(x, y):
-    return pcbnew.VECTOR2I(MM(CX + x), MM(CY + y))
+SCREW_R = 3.25          # copper-free radius around each screw on the outer layers
+STITCH_PITCH = 3.0      # spacing of the stitching grid
+STITCH_CLR = 0.2        # stitching vias stay this far from other copper
 
 
-def rect_mm(bb):
-    x0, y0 = pcbnew.ToMM(bb.GetX()) - CX, pcbnew.ToMM(bb.GetY()) - CY
-    return [x0, y0, x0 + pcbnew.ToMM(bb.GetWidth()), y0 + pcbnew.ToMM(bb.GetHeight())]
+
+# ----------------------------------------------------------------------------- stitching
+def pt_seg(p, a, b):
+    vx, vy = b[0] - a[0], b[1] - a[1]
+    q = vx * vx + vy * vy
+    t = 0.0 if q == 0 else max(0.0, min(1.0, ((p[0] - a[0]) * vx + (p[1] - a[1]) * vy) / q))
+    return math.dist(p, (a[0] + t * vx, a[1] + t * vy))
 
 
-def overlap(a, b, gap=0.0):
-    return not (a[2] + gap <= b[0] or b[2] + gap <= a[0] or a[3] + gap <= b[1] or b[3] + gap <= a[1])
+def pt_box(p, r):
+    return math.hypot(max(r[0] - p[0], 0.0, p[0] - r[2]), max(r[1] - p[1], 0.0, p[1] - r[3]))
 
 
-def zone(board, net, layer, pts, priority, clearance=0.2):
-    z = pcbnew.ZONE(board)
-    z.SetLayer(layer)
-    z.SetNet(net)
-    z.SetAssignedPriority(priority)
-    z.SetMinThickness(MM(0.15))
-    z.SetLocalClearance(MM(clearance))
-    z.SetThermalReliefGap(MM(0.25))
-    z.SetThermalReliefSpokeWidth(MM(0.3))
-    z.SetIslandRemovalMode(pcbnew.ISLAND_REMOVAL_MODE_ALWAYS)
-    # corners added through the zone itself: SetOutline() takes ownership of a
-    # polygon that Python later frees, and Outline() can return a raw pointer
-    for x, y in pts:
-        z.AppendCorner(pcbnew.VECTOR2I(MM(CX + x), MM(CY + y)), -1)
-    board.Add(z)
-    return z
+def inside(p, outline):
+    hit = False
+    for (x0, y0), (x1, y1) in zip(outline, outline[1:] + outline[:1], strict=True):
+        if (y0 > p[1]) != (y1 > p[1]) and p[0] < (x1 - x0) * (p[1] - y0) / (y1 - y0) + x0:
+            hit = not hit
+    return hit
 
 
-def full():
-    h = HALF - 0.3
-    return [(-h, -h), (h, -h), (h, h), (-h, h)]
+def stitch(board):
+    """Ground vias on a regular grid, wherever a via is clear of everything on all four layers."""
+    pads = [(box(p.GetBoundingBox()), p.GetNetname()) for p in board.GetPads()]
+    holes = [(to_mm(p.GetPosition()), pcbnew.ToMM(max(p.GetDrillSize().x, p.GetDrillSize().y)) / 2)
+             for p in board.GetPads() if p.GetDrillSize().x]
+    tracks, vias = [], []
+    for t in board.GetTracks():
+        if t.GetClass() == "PCB_VIA":
+            vias.append((to_mm(t.GetPosition()), pcbnew.ToMM(t.GetWidth(pcbnew.F_Cu)) / 2))
+        else:
+            tracks.append((to_mm(t.GetStart()), to_mm(t.GetEnd()), pcbnew.ToMM(t.GetWidth()) / 2,
+                           t.GetNetname()))
+    pours = [o for net, _, o in POURS if net != "GND"]
+    keep = [r for _, *r in KEEPOUTS]
+    keep += [box(z.GetBoundingBox()) for fp in board.GetFootprints() for z in fp.Zones()]
+    borders = [o for net, _, _, o in PLANES if net == "+3V3"]
+    r, drill = STD[0] / 2, STD[1]
+    net = board.FindNet("GND")
+    count = 0
+
+    def free(p):
+        if max(abs(p[0]), abs(p[1])) > HALF - 0.3 - r:
+            return False
+        if min(math.dist(p, (sx * HOLE_XY, sy * HOLE_XY)) for sx in (-1, 1) for sy in (-1, 1)) < 3.6:
+            return False
+        if any(pt_box(p, q) < r + (0.05 if n == "GND" else STITCH_CLR) for q, n in pads):
+            return False
+        if any(math.dist(p, c) < q + drill / 2 + 0.25 for c, q in holes):
+            return False
+        if any(math.dist(p, c) < q + r + STITCH_CLR for c, q in vias):
+            return False
+        if any(pt_seg(p, a, b) < w + r + STITCH_CLR for a, b, w, n in tracks if n != "GND"):
+            return False
+        if any(pt_box(p, q) < r for q in keep):
+            return False
+        for o in pours + borders:
+            near = min(pt_seg(p, a, b) for a, b in zip(o, o[1:] + o[:1], strict=True))
+            if near < r + STITCH_CLR or (o in pours and inside(p, o)):
+                return False
+        return True
+
+    steps = int(HALF / STITCH_PITCH)
+    offsets = sorted(((i * 0.2, j * 0.2) for i in range(-6, 7) for j in range(-6, 7)),
+                     key=lambda d: math.hypot(*d))
+    for i in range(-steps, steps + 1):
+        for j in range(-steps, steps + 1):
+            for dx, dy in offsets:
+                p = (round(i * STITCH_PITCH + dx, 3), round(j * STITCH_PITCH + dy, 3))
+                if free(p):
+                    add_via(board, net, *p, *STD)
+                    vias.append((p, r))
+                    count += 1
+                    break
+    return count
 
 
-def add_pours(board):
-    # read everything first: pcbnew can crash if pads are listed after zones were removed
-    copper = []   # (net name, layer, rect) for pads and tracks on the outer layers
-    for item in list(board.GetPads()) + list(board.GetTracks()):
-        for layer in (pcbnew.F_Cu, pcbnew.B_Cu):
-            if item.IsOnLayer(layer):
-                copper.append((item.GetNetname(), layer, rect_mm(item.GetBoundingBox())))
-    for z in list(board.Zones()):   # earlier pours go; the ground plane and keepouts stay
-        if not z.GetIsRuleArea() and z.GetLayer() != pcbnew.In1_Cu:
-            board.Remove(z)
-    gnd = board.FindNet("GND")
-    zone(board, gnd, pcbnew.F_Cu, full(), 0)
-    zone(board, gnd, pcbnew.B_Cu, full(), 0)
-    # +5V carries up to 2 A to the connectors: the inner pour gives it the width a
-    # 0.25 mm track cannot (D9); 3.3 V draws far less and runs on tracks
-    zone(board, board.FindNet("+5V"), pcbnew.In2_Cu, full(), 0)
-    # local power pours: the box around each net's copper on each outer layer, higher priority
-    names = {n for n, _, _ in copper}
-    for name in LOCAL_POURS:
-        net_name = next(n for n in names if n.rsplit("/", 1)[-1] == name)  # e.g. /Power/VBAT
-        net = board.FindNet(net_name)
-        for layer in (pcbnew.F_Cu, pcbnew.B_Cu):
-            boxes = [r for n, lyr, r in copper if n == net_name and lyr == layer]
-            if len(boxes) < 2:
-                continue
-            x0 = min(b[0] for b in boxes) - 0.3
-            y0 = min(b[1] for b in boxes) - 0.3
-            x1 = max(b[2] for b in boxes) + 0.3
-            y1 = max(b[3] for b in boxes) + 0.3
-            z = zone(board, net, layer, [(x0, y0), (x1, y0), (x1, y1), (x0, y1)], 1)
-            # power pours join their pads solidly: thermal spokes were starved in this corner
-            z.SetPadConnection(pcbnew.ZONE_CONNECTION_FULL)
-
-
-def survey(board):
-    """Everything the labels need, read before the board is changed (see add_pours)."""
-    data = {"avoid": {"F": [], "B": []}, "parts": []}
-    for p in board.GetPads():
-        r = rect_mm(p.GetBoundingBox())
-        th = p.GetAttribute() in (pcbnew.PAD_ATTRIB_PTH, pcbnew.PAD_ATTRIB_NPTH)
-        for side, layer in (("F", pcbnew.F_Cu), ("B", pcbnew.B_Cu)):
-            if th or p.IsOnLayer(layer):
-                data["avoid"][side].append(r)
-    # vias are covered by solder mask, so a label may sit over them
-    for fp in board.GetFootprints():
-        side = "B" if fp.IsFlipped() else "F"
-        body = rect_mm(fp.GetBoundingBox(False))
-        ref = fp.GetReference()
-        x, y = pcbnew.ToMM(fp.GetPosition().x) - CX, pcbnew.ToMM(fp.GetPosition().y) - CY
-        data["parts"].append((ref, side, x, y, fp.GetValue(), body))
-        if not ref.startswith(("TP", "H")):   # text on top of a part would be hidden by it
-            data["avoid"][side].append(body)
-    return data
-
-
-def add_text(board, text, side, x, y, size=TEXT_H, angle=0):
+# ----------------------------------------------------------------------------- silkscreen
+def add_text(board, side, text, x, y, angle=0):
     t = pcbnew.PCB_TEXT(board)
     t.SetText(text)
     t.SetLayer(pcbnew.F_SilkS if side == "F" else pcbnew.B_SilkS)
-    t.SetTextSize(pcbnew.VECTOR2I(MM(size), MM(size)))
-    t.SetTextThickness(MM(TEXT_T if size <= 1 else 0.2))
-    t.SetPosition(V(x, y))
+    t.SetTextSize(pcbnew.VECTOR2I(MM(TEXT_W), MM(TEXT_H)))
+    t.SetTextThickness(MM(TEXT_T))
+    t.SetPosition(at(x, y))
+    t.SetMirrored(side == "B")
     t.SetTextAngleDegrees(angle)
-    if side == "B":
-        t.SetMirrored(True)
     board.Add(t)
-    return t
 
 
-def place_label(board, text, side, anchor, avoid, size=TEXT_H, search=6.0):
-    """Put text at the free spot nearest to anchor (x, y); returns True if placed."""
-    w = 0.75 * size * len(text) + 0.2
-    h = size + 0.2
-    ax, ay = anchor
-    best = None
-    steps = int(search / 0.2)
-    for i in range(steps + 1):
-        for j in range(steps + 1):
-            for sx in (1, -1):
-                for sy in (1, -1):
-                    dx, dy = sx * i * 0.2, sy * j * 0.2
-                    cost = abs(dx) + abs(dy)
-                    if best and cost >= best[0]:
-                        continue
-                    x, y = ax + dx, ay + dy
-                    r = [x - w / 2, y - h / 2, x + w / 2, y + h / 2]
-                    if r[0] < -HALF + 0.5 or r[2] > HALF - 0.5 or r[1] < -HALF + 0.5 or r[3] > HALF - 0.5:
-                        continue
-                    if any(overlap(r, o, 0.15) for o in avoid):
-                        continue
-                    best = (cost, x, y, r)
-    if not best:
-        print(f"no room for label {text}")
-        return False
-    _, x, y, r = best
-    add_text(board, text, side, x, y, size)
-    avoid.append(r)
-    return True
+def add_line(board, a, b):
+    s = pcbnew.PCB_SHAPE(board, pcbnew.SHAPE_T_SEGMENT)
+    s.SetLayer(pcbnew.F_SilkS)
+    s.SetStart(at(*a))
+    s.SetEnd(at(*b))
+    s.SetWidth(MM(0.2))
+    board.Add(s)
 
 
-def add_labels(board, data):
-    for d in list(board.Drawings()):
-        if d.GetClass() == "PCB_TEXT" and d.GetLayer() in (pcbnew.F_SilkS, pcbnew.B_SilkS):
-            board.Remove(d)
-    avoid = data["avoid"]
-    placed, missed = 0, []
-    for ref, side, x, y, value, bb in data["parts"]:
-        if ref in CONNECTOR_LABELS:
-            # just inside the board, on the side of the connector facing the board centre
-            if abs(x) < abs(y):
-                ax, ay = (bb[0] + bb[2]) / 2, (bb[1] - 0.9 if y > 0 else bb[3] + 0.9)
-            else:
-                ax, ay = (bb[0] - 2.0 if x > 0 else bb[2] + 2.0), (bb[1] + bb[3]) / 2
-            ok = place_label(board, CONNECTOR_LABELS[ref], side, (ax, ay), avoid[side])
-            if not ok:   # no room beside it: name it on the other side, behind the connector
-                other = "B" if side == "F" else "F"
-                ok = place_label(board, CONNECTOR_LABELS[ref], other, (x, y), avoid[other])
-        elif ref.startswith("TP"):
-            # wire pads: the label strip beside each row (build_board.py keeps it free)
-            if y > 15:
-                anchor = (x, 14.85)
-            elif x < -15:
-                anchor = (-14.3, y)
-            else:
-                anchor = (x, y - 1.4)
-            ok = place_label(board, value, side, anchor, avoid[side], search=3.2)
-        else:
-            continue
-        placed += ok
-        if not ok:
-            missed.append(ref)
-    return placed, missed
+def add_labels(board):
+    for side, text, x, y, *angle in LABELS:
+        add_text(board, side, text, x, y, *angle)
+    names = {fp.GetReference(): fp.GetValue() for fp in board.GetFootprints()}
+    for ref in SOUTH_PADS:                       # wire pads: the name right above each one
+        side, x, y, _ = PLACE[ref]
+        add_text(board, side, names[ref], x, y - 1.45)
+    x, tail, tip = ARROW
+    add_line(board, (x, tail), (x, tip))
+    for dx in (-0.7, 0.7):
+        add_line(board, (x, tip), (x + dx, tip + 0.9))
+
+
+def screw_areas(board):
+    """No copper on the outer layers where the screw heads and grommets press on the board."""
+    layers = pcbnew.LSET()
+    for layer in (pcbnew.F_Cu, pcbnew.B_Cu):
+        layers.AddLayer(layer)
+    for sx in (-1, 1):
+        for sy in (-1, 1):
+            z = pcbnew.ZONE(board)
+            z.SetIsRuleArea(True)
+            z.SetDoNotAllowZoneFills(True)
+            z.SetDoNotAllowTracks(True)
+            z.SetDoNotAllowVias(True)
+            z.SetDoNotAllowPads(False)
+            z.SetDoNotAllowFootprints(False)
+            z.SetLayerSet(layers)
+            for k in range(48):
+                a = 2 * math.pi * k / 48
+                z.AppendCorner(at(sx * HOLE_XY + SCREW_R * math.cos(a),
+                                  sy * HOLE_XY + SCREW_R * math.sin(a)), -1)
+            board.Add(z)
 
 
 def main():
     board = pcbnew.LoadBoard(str(PCB))
-    data = survey(board)
-    add_pours(board)
-    placed, missed = add_labels(board, data)
-    print(f"labels placed: {placed}, no room: {missed}")
+    add_labels(board)
+    screw_areas(board)
+    gnd = board.FindNet("GND")
+    for layer in ("F.Cu", "B.Cu"):
+        zone(board, gnd, layer, FULL, 0, solid=False, clearance=0.15)
+    print(f"stitching vias: {stitch(board)}")
     pcbnew.SaveBoard(str(PCB), board, True)
-    # fill from a fresh load: filling in the session that removed zones crashes pcbnew
+    # fill from a fresh load: filling in the session that added the zones can crash pcbnew
     fresh = pcbnew.LoadBoard(str(PCB))
     pcbnew.ZONE_FILLER(fresh).Fill(fresh.Zones())
     pcbnew.SaveBoard(str(PCB), fresh, True)

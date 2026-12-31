@@ -10,6 +10,8 @@ Pad geometry sources (checked 2026-11-16, see docs/RESEARCH_LOG.md):
 - CSD18543Q3A VSON-8 3.3x3.3 mm: KiCad's VSON-8_3.3x3.3mm_P0.65mm_NexFET with the gate pad (4)
   trimmed from 0.50 to 0.47 mm, its inner edge moved 0.03 mm away from source pad 3: the library
   leaves 0.14 mm between them, under JLCPCB's 0.15 mm for SMD pads on different nets.
+- TYPE-C-31-M-12 USB-C socket: KiCad's footprint with the part of the printed outline that lies
+  past the board edge moved to the fabrication drawing. Pads are unchanged.
 
 Usage (from the repo root):
     uv run python hardware/gen/footprints.py
@@ -18,6 +20,7 @@ Usage (from the repo root):
 from __future__ import annotations
 
 import os
+import re
 import shutil
 import uuid
 from pathlib import Path
@@ -137,12 +140,15 @@ def dps368():
               2.0, 2.5, pads, "DPS368_VLGA-8.step", 90.0, pin1=(1.25, -1.45))
 
 
-def nexfet():
+def kicad_footprint(lib, name):
     win = Path(os.environ.get("LOCALAPPDATA", "")) / "Programs/KiCad/10.0/share/kicad/footprints"
-    lib = Path(os.environ.get("KICAD10_FOOTPRINT_DIR",
-                              win if win.exists() else "/usr/share/kicad/footprints"))
-    src = (lib / "Package_SON.pretty" / "VSON-8_3.3x3.3mm_P0.65mm_NexFET.kicad_mod").read_text(
-        encoding="utf-8")
+    root = Path(os.environ.get("KICAD10_FOOTPRINT_DIR",
+                               win if win.exists() else "/usr/share/kicad/footprints"))
+    return (root / f"{lib}.pretty" / f"{name}.kicad_mod").read_text(encoding="utf-8")
+
+
+def nexfet():
+    src = kicad_footprint("Package_SON", "VSON-8_3.3x3.3mm_P0.65mm_NexFET")
     name = "TI_VSON-8_3.3x3.3mm_P0.65mm_NexFET_GatePad0.47mm"
     old_pad = '(pad "4" smd roundrect\n\t\t(at -1.44 0.97)\n\t\t(size 0.63 0.5)'
     new_pad = '(pad "4" smd roundrect\n\t\t(at -1.44 0.985)\n\t\t(size 0.63 0.47)'
@@ -153,12 +159,59 @@ def nexfet():
     (PRETTY / f"{name}.kicad_mod").write_text(out, encoding="utf-8")
 
 
+def usb_c():
+    """The board edge is 3.67 mm in front of the origin; printed lines past it cannot be made."""
+    base = "USB_C_Receptacle_HRO_TYPE-C-31-M-12"
+    src = kicad_footprint("Connector_USB", base)
+    blocks = re.split(r"(?=\n\t\(fp_line)", src)
+    moved = 0
+    for i, b in enumerate(blocks):
+        ys = [float(v) for v in re.findall(r"\((?:start|end) \S+ (\S+?)\)", b.split("(stroke")[0])]
+        if b.startswith("\n\t(fp_line") and '"F.SilkS"' in b and max(ys) > 3.5:
+            blocks[i] = b.replace('"F.SilkS"', '"F.Fab"', 1)
+            moved += 1
+    if moved != 3:
+        raise SystemExit("KiCad's USB-C footprint changed; check its outline by hand")
+    name = base + "_EdgeTrim"
+    out = "".join(blocks).replace(f'(footprint "{base}"', f'(footprint "{name}"', 1)
+    # KiCad ships no 3D model of this part; JLCPCB's has its origin 1.575 mm away and is turned round
+    head, model = out.split("\n\t(model ", 1)
+    model = re.sub(r'^"[^"]*"', '"${KIPRJMOD}/lib/dronefc.3dshapes/TYPE-C-31-M-12.step"', model)
+    model = re.sub(r"(\(offset\s*\(xyz )0 0 0", r"\g<1>0 -1.575 0", model)
+    model = re.sub(r"(\(rotate\s*\(xyz )0 0 0", r"\g<1>0 0 180", model)
+    out = head + "\n\t(model " + model
+    (PRETTY / f"{name}.kicad_mod").write_text(out, encoding="utf-8")
+
+
+def battery_pad():
+    """A bare pad for a battery wire: tall and narrow, it fits between a screw head and the ESC port."""
+    name = "SolderPad_1.5x2.0mm"
+    parts = [
+        f'(footprint {q(name)}',
+        '  (version 20241229)',
+        '  (generator "pcbnew")',
+        '  (generator_version "10.0")',
+        '  (layer "F.Cu")',
+        f'  (descr {q("Solder pad for a wire, 1.5 x 2.0 mm, no paste")})',
+        '  (attr exclude_from_pos_files exclude_from_bom)',
+        f'  (property "Reference" "REF**" (at 0 -2 0) (layer "F.SilkS") (uuid {q(uid())}) '
+        '(effects (font (size 0.8 0.8) (thickness 0.12))))',
+        f'  (property "Value" {q(name)} (at 0 2 0) (layer "F.Fab") (uuid {q(uid())}) '
+        '(effects (font (size 0.8 0.8) (thickness 0.12))))',
+        rect("F.CrtYd", -1.0, -1.25, 1.0, 1.25, 0.05),
+        f'  (pad "1" smd rect (at 0 0) (size 1.5 2) (layers "F.Cu" "F.Mask") (uuid {q(uid())}))',
+        ")",
+    ]
+    (PRETTY / f"{name}.kicad_mod").write_text("\n".join(parts) + "\n", encoding="utf-8")
+
+
 def copy_models():
     SHAPES.mkdir(parents=True, exist_ok=True)
     mapping = {
         "QFN-20_L4.0-W3.0-H0.8-P0.50-TL_LT8641EUDC.step": "LT8641_UDC-18.step",
         "LGA-14_L2.5-W3.0-H0.9-P0.50.step": "ICM-45686_LGA-14.step",
         "LGA-8_L2.5-W2.0-P0.65-TR_DPS368.step": "DPS368_VLGA-8.step",
+        "USB-C_SMD-TYPE-C-31-M-12_1.step": "TYPE-C-31-M-12.step",
     }
     for src, dst in mapping.items():
         if (EASYEDA / src).exists():
@@ -171,6 +224,8 @@ def main():
     icm45686()
     dps368()
     nexfet()
+    usb_c()
+    battery_pad()
     copy_models()
     print("footprints written to", PRETTY.relative_to(ROOT))
 

@@ -25,6 +25,14 @@ assembly_standard:
   # leadless packages on this board (their joints are hidden under the body)
   leadless_parts: [U2, U8, U9, U10, Q1]
 
+# Stock at JLCPCB for parts that LCSC's shop shows as sold out (JLCPCB's parts library,
+# https://jlcpcb.com/parts)
+jlcpcb_stock:
+  C15849: {stock: 10787468, read: 31 Dec 2026}
+  C114218: {stock: 2, read: 31 Dec 2026}
+  C840100: {stock: 918, read: 31 Dec 2026}
+  C22859: {stock: 4007384, read: 31 Dec 2026}
+
 # Ready-made flight controllers for comparison, read on the makers' own stores on 19 Nov 2026
 market:
   - name: Holybro Kakute H7 V2 (STM32H743, one IMU, 30.5 mm mounting)

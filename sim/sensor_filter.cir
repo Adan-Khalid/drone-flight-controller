@@ -1,0 +1,9 @@
+* Filter in front of the sensor regulator: R8 and C16 on the board (power sheet)
+* LS and RS stand for the inductance and resistance of a real capacitor. Zero here: ideal part
+V1 5V 0 DC 5.05 AC 1
+R8 5V LDO_IN 10
+C16 LDO_IN n1 10u
+RS n1 n2 1n
+LS n2 0 1f
+.ac dec 100 10 10meg
+.end

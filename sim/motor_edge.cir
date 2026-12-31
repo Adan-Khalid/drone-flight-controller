@@ -1,0 +1,8 @@
+* DShot600 edge through the motor output resistor (R27 on the board, io sheet)
+* The pulse is the shortest one: a 0 bit is high for 625 ns
+* CLOAD: cable and ESC input, an assumption on the pessimistic side
+V1 OUT 0 PULSE(0 3.3 0 1n 1n 0.625u 1.667u)
+R27 OUT ESC_IN 220
+CLOAD ESC_IN 0 100p
+.tran 0.5n 1.7u 0 0.5n
+.end

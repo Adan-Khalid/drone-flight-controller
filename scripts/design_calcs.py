@@ -307,7 +307,8 @@ def render(r: dict) -> str:
         f"| 3.3 V sensor rail | {f(bd['i_sensor'] * 1e3, 1)} mA | same | two IMUs and the "
         f"barometer |",
         f"| 5 V direct loads | {f(bd['i_5v_direct'], 3)} A | same | CAN transceiver maximum, "
-        f"one DroneCAN device (500 mA), GPS, telemetry and receiver allowances |",
+        f"one DroneCAN device (500 mA), GPS, telemetry and receiver allowances. The CAN "
+        f"port was dropped later and its share is kept as reserve (decision D37) |",
         f"| **5 V total** | **{f(bd['i_5v_typ'])} A** | **{f(bd['i_5v_worst'])} A** | target "
         f"{f(bd['target_a'], 1)} A; LT8641 rated {f(bd['lt8641_rating_a'], 1)} A |",
         "",
@@ -434,7 +435,7 @@ def render(r: dict) -> str:
         f"{f(sf['dc_drop_mv'], 0)} mV, so the LDO sees {f(sf['ldo_input_v'], 2)} V |",
         "",
         "Ideal parts: a real capacitor's ESL and the layout limit the attenuation at MHz "
-        "frequencies, so the measured value on the board will be lower.",
+        "frequencies, so expect less attenuation than this on a real board.",
         "",
         "**C. Motor output edge (DShot600)**",
         "",

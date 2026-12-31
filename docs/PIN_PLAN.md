@@ -23,24 +23,24 @@ Choosing pins on an STM32 for ArduPilot is constrained by three things at once: 
 | PH0, PH1 | HSE oscillator | RCC | 8 MHz crystal | ArduPilot expects 8 or 24 MHz |
 | PA11, PA12 | USB D-, D+ | OTG_FS | USB-C | |
 | PA13, PA14 | SWDIO, SWCLK | SWD | debug pads | first bring-up with a debug probe |
-| BOOT0 | boot mode | | pull-down plus pad or button | high at power-up enters the ST DFU bootloader |
+| BOOT0 | boot mode | | pull-down plus pad | high at power-up enters the ST DFU bootloader |
 | PA5, PA6, PD7 | SCK, MISO, MOSI | SPI1 | ICM-45686 | own bus, DMA not shared |
 | PC15 | IMU1_CS | GPIO | ICM-45686 CS | |
 | PE12, PE13, PE14 | SCK, MISO, MOSI | SPI4 | BMI088 | own bus, DMA not shared |
 | PE11 | BMI088_A_CS | GPIO | BMI088 accelerometer CS | |
 | PC13 | BMI088_G_CS | GPIO | BMI088 gyroscope CS | |
 | PB10, PB11 | SCL, SDA | I2C2 (bus 0) | DPS368 barometer | on board |
-| PB6, PB7 | SCL, SDA | I2C1 (bus 1) | GPS connector and I2C connector | external compass |
+| PB6, PB7 | SCL, SDA | I2C1 (bus 1) | GPS1 connector | external compass |
 | PC0 | battery voltage | ADC1 channel 10 | 150 k / 10 k divider with 100 nF | `HAL_BATT_VOLT_SCALE 16.0` |
 | PC1 | battery current | ADC1 channel 11 | ESC current sensor | scale set per ESC |
 | PE3, PE4 | LED0, LED1 | GPIO | status LEDs | |
 | PE7, PE8, PE10, PE9 | RX, TX, CTS, RTS | UART7 = SERIAL1 | TELEM1 connector | flow control for telemetry radios |
-| PA10, PA9 | RX, TX | USART1 = SERIAL2 | TELEM2 / companion computer | |
+| PA10, PA9 | RX, TX | USART1 = SERIAL2 | TELEM2 pads | |
 | PD5, PD6 | TX, RX | USART2 = SERIAL3 | GPS1 connector | with I2C1 |
-| PD9, PD8 | RX, TX | USART3 = SERIAL4 | GPS2 / spare pads | |
-| PE0, PE1 | RX, TX | UART8 = SERIAL5 | ESC connector (telemetry in) | `SERIAL5_PROTOCOL 16` |
-| PB8, PB9 | RX, TX | UART4 = SERIAL6 | spare pads | |
-| PC7, PC6 | RX, TX | USART6 = SERIAL7 | RC receiver connector | `SERIAL7_PROTOCOL 23` (RC input) |
+| PD9, PD8 | RX, TX | USART3 = SERIAL4 | GPS2 pads | |
+| PE0, PE1 | RX, TX | UART8 = SERIAL5 | RX on the ESC connector (telemetry in); TX not wired | `SERIAL5_PROTOCOL 16` |
+| PB8, PB9 | RX, TX | UART4 = SERIAL6 | not wired | kept in the board file |
+| PC7, PC6 | RX, TX | USART6 = SERIAL7 | receiver pads | `SERIAL7_PROTOCOL 23` (RC input) |
 | PB0, PB1 | motor 1, 2 | TIM3 CH3, CH4 | ESC connector | output 1 bidirectional DShot |
 | PA0, PA1 | motor 3, 4 | TIM2 CH1, CH2 | ESC connector | output 3 bidirectional DShot |
 | PA8 | serial LED | TIM1 CH1 | pad | WS2812 strip |
@@ -48,34 +48,34 @@ Choosing pins on an STM32 for ArduPilot is constrained by three things at once: 
 
 Every motor output has a 220 Ω series resistor (D13).
 
-**Free pins kept for later:** SPI2 (PB12 to PB15), SPI3 (PB3 to PB5), PD4, PE2, PD10, PD11, PD14, PD15, PE5, PE6, PA4, PA7, PC4, PC5.
+**Free pins kept for later:** SPI2 (PB12 to PB15), SPI3 (PB3 to PB5), PD4, PE2, PD10, PD11, PD14, PD15, PE5, PE6, PE15, PA4, PA7, PB2, PC2 to PC5, PC14, and the pins freed later (see the end of this page).
 
-## Connectors
+## Connectors and pads
 
-| Connector | Type | Pins | Signals |
-| --- | --- | --- | --- |
-| ESC | JST SH 1.0 mm, 8-pin | 8 | VBAT, GND, current (PC1), telemetry (PE0), motor 1 to 4 (PB0, PB1, PA0, PA1). Pin order matched to the chosen ESC's cable in the schematic step |
-| TELEM1 | JST GH 1.25 mm, 6-pin | 6 | 5 V, TX (PE8), RX (PE7), CTS (PE10), RTS (PE9), GND, in Pixhawk DS-009 order |
-| GPS1 | JST GH 6-pin | 6 | 5 V, TX (PD5), RX (PD6), SCL (PB6), SDA (PB7), GND, in Pixhawk DS-009 order |
-| RC input | JST GH 4-pin | 4 | 5 V, TX (PC6), RX (PC7), GND |
-| TELEM2 | JST GH 4-pin, or pads if space runs out | 4 | 5 V, TX (PA9), RX (PA10), GND |
-| USB | USB-C | | 5 V, D+, D-, CC resistors |
-| Debug | pads | 5 | 3.3 V, SWDIO, SWCLK, NRST, GND |
+![Pinout of the board: names of all connector pins on the top side and of the wire pads on the bottom side](../assets/pinout.png)
 
-## Checking the plan in STM32CubeMX (my step)
+*TX and RX are named from this board's side: its TX goes to the other device's RX.*
 
-CubeMX is ST's own pin and clock planner. Its job here is to prove that every pin really has the function the table gives it and that the clock tree works; the DMA allocation is checked afterwards by the ArduPilot build itself.
+Pin 1 first. All ports use 3.3 V signals.
 
-1. New project for the part number **STM32H743VITx**.
-2. Set each pin in the table to its function (click the pin in the pinout view and choose the function), enable each peripheral in its mode (SPI1 and SPI4 as full-duplex master, I2C1 and I2C2, UART7 with hardware flow control, the other UARTs asynchronous, SDMMC1 in 4-bit mode, USB OTG FS as device, ADC1 channels 10 and 11, the timer channels as PWM outputs, RCC with an external crystal, SYS debug as serial wire).
-3. Read every warning CubeMX gives about pins or peripherals that clash, and write each one down with how it was resolved.
-4. Clock configuration: 8 MHz crystal into the PLL, the system clock at 480 MHz (needs silicon revision V; revision Y is rated to 400 MHz, D10), and 48 MHz for USB.
-5. Save the `.ioc` file as `firmware/cubemx/DroneFC-H743.ioc` and export a picture of the pinout to `reports/figures/cubemx_pinout.png`.
-
-Any pin that has to move is changed in this table, in `hwdef.dat` and in the schematic at the same time.
+| Port | Type | Pins in order |
+| --- | --- | --- |
+| ESC | JST SH 1.0 mm, 8-pin | battery +, GND, current sense (PC1), telemetry in (PE0), motor 1 to 4 (PB0, PB1, PA0, PA1). Check the order against your ESC's cable before plugging in |
+| TELEM1 | JST GH 1.25 mm, 6-pin | 5 V, TX (PE8), RX (PE7), CTS (PE10), RTS (PE9), GND, the Pixhawk DS-009 order |
+| GPS1 | JST GH 1.25 mm, 6-pin | 5 V, TX (PD5), RX (PD6), SCL (PB6), SDA (PB7), GND, the Pixhawk DS-009 order |
+| USB | USB-C | 5 V, D+ (PA12), D- (PA11), two 5.1 kΩ resistors that ask the host for 5 V |
+| microSD | push-push socket | 4-bit SDMMC1 |
+| `B+`, `GND` (top) | solder pads | battery, 6.0 to 25.2 V. For 2S and 3S packs use these and not the ESC connector (D38) |
+| `TX7`, `RX7` | solder pads | radio receiver, SERIAL7 (PC6, PC7) |
+| `TX2`, `RX2` | solder pads | second telemetry or companion computer, SERIAL2 (PA9, PA10) |
+| `TX4`, `RX4` | solder pads | second GPS, SERIAL4 (PD8, PD9) |
+| `LED` | solder pad | serial LED strip (PA8) |
+| `5V`, `GND` (two pairs) | solder pads | 5 V for the devices above |
+| `DIO`, `CLK`, `NRST`, `3V3`, `GND` | test pads | debug probe |
+| `BOOT0` | test pad | tie to 3.3 V at power-up for the USB bootloader |
 
 ## Checking the DMA plan with the ArduPilot build
 
-ArduPilot's build reads `hwdef.dat` and assigns DMA streams itself (`dma_resolver.py`). If the motor timers, SPI buses and UARTs ask for more streams than exist, it does not stop: it writes "The following peripherals can't be resolved for DMA" into the generated `hwdef.h`. `scripts/check_hwdef.py` runs ArduPilot's processor at a pinned commit on this board's files and fails on that line; it also checks that the IMU buses and motor timers have their own streams. Result: pass (`reports/firmware/hwdef_check.md`). It runs in CI on every push, and the full firmware build in WSL2 follows.
+ArduPilot's build reads `hwdef.dat` and assigns DMA streams itself (`dma_resolver.py`). If the motor timers, SPI buses and UARTs ask for more streams than exist, it does not stop: it writes "The following peripherals can't be resolved for DMA" into the generated `hwdef.h`. `scripts/check_hwdef.py` runs ArduPilot's processor at a pinned commit on this board's files and fails on that line; it also checks that the IMU buses and motor timers have their own streams. Result: pass (`reports/firmware/hwdef_check.md`). It runs in CI on every push. The Firmware workflow then builds the bootloader and Copter for this board ([result](../reports/firmware/firmware_build.md)).
 
 **Change, 18 Nov 2026 (DECISIONS D31):** the CAN port (PD0, PD1, PD3), motor outputs 5 to 8 (PA2, PA3, PD12, PD13) and the buzzer (PA15) were removed to keep the board on 4 layers at the lowest cost. Those pins are now free; the serial LED output on PA8 became PWM 5. ArduPilot's DMA check still passes (`reports/firmware/hwdef_check.md`).

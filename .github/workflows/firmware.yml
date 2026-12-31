@@ -1,0 +1,57 @@
+name: Firmware
+
+# Builds ArduPilot Copter and the bootloader for this board, at the same ArduPilot commit
+# that scripts/check_hwdef.py uses.
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["firmware/hwdef/**", "scripts/*firmware*", ".github/workflows/firmware.yml"]
+  pull_request:
+    paths: ["firmware/hwdef/**", "scripts/*firmware*", ".github/workflows/firmware.yml"]
+
+permissions:
+  contents: read
+
+jobs:
+  copter:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 60
+    container: ardupilot/ardupilot-dev-chibios:v0.2.0
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          path: board
+
+      - name: ArduPilot source at the pinned commit
+        uses: actions/checkout@v7
+        with:
+          repository: ArduPilot/ardupilot
+          ref: fe04abb61ecb80e1ac6893f56896690b91041f6f
+          submodules: recursive
+          path: ardupilot
+
+      - name: Build the bootloader, then Copter
+        shell: bash
+        working-directory: ardupilot
+        run: |
+          set -o pipefail
+          git config --global --add safe.directory '*'
+          export PATH="/opt/gcc-arm-none-eabi-10/bin:$PATH"
+          cp -r ../board/firmware/hwdef/DroneFC-H743 libraries/AP_HAL_ChibiOS/hwdef/
+          # a private test number: real board numbers are given out by ArduPilot
+          printf '\nAP_HW_DRONEFC_H743 999 # test build only\n' >> Tools/AP_Bootloader/board_types.txt
+          Tools/scripts/build_bootloaders.py DroneFC-H743
+          ./waf configure --board DroneFC-H743
+          ./waf copter 2>&1 | tee build.log
+          Tools/scripts/extract_features.py --nm arm-none-eabi-nm \
+            build/DroneFC-H743/bin/arducopter > features.txt
+          python3 ../board/scripts/firmware_report.py .
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: firmware-build-report
+          path: |
+            board/reports/firmware/firmware_build.md
+            ardupilot/features.txt
+            ardupilot/build.log

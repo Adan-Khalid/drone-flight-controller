@@ -4,8 +4,8 @@
 # Pin and timer map derived from ArduPilot's MatekH743 and MatekH743-bdshot board files
 # (same processor and package, flying with ArduPilot), changed for this board's sensors.
 #
-# DRAFT, written before the schematic: every pin is checked in STM32CubeMX and against the
-# KiCad schematic, and the ArduPilot build checks the DMA allocation, before boards are ordered.
+# Designed, not built: tests/test_hwdef.py compares every pin with the schematic's circuit description, and
+# scripts/check_hwdef.py runs ArduPilot's own board-file processor on it.
 
 # MCU class and specific type
 MCU STM32H7xx STM32H743xx
@@ -140,9 +140,10 @@ SPIDEV icm45686 SPI1 DEVID1 IMU1_CS     MODE3  2*MHZ  8*MHZ
 SPIDEV bmi088_g SPI4 DEVID1 BMI088_G_CS MODE3 10*MHZ 10*MHZ
 SPIDEV bmi088_a SPI4 DEVID2 BMI088_A_CS MODE3 10*MHZ 10*MHZ
 
-# IMUs: rotations are set after the layout fixes each sensor's orientation
-IMU Invensensev3 SPI:icm45686 ROTATION_NONE
-IMU BMI088 SPI:bmi088_a SPI:bmi088_g ROTATION_NONE
+# IMUs: both sit underneath the board. Rotations follow from the pad positions and the datasheets' axis
+# drawings, with the arrow (GPS side) forward; hardware/gen/check_layout.py checks them against the board
+IMU Invensensev3 SPI:icm45686 ROTATION_YAW_90
+IMU BMI088 SPI:bmi088_a SPI:bmi088_g ROTATION_YAW_180
 define HAL_DEFAULT_INS_FAST_SAMPLE 1
 
 # barometer: Infineon DPS368 uses ArduPilot's DPS310 driver; address set by its SDO pin

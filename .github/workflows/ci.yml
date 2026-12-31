@@ -4,6 +4,9 @@ on:
   push:
   pull_request:
 
+permissions:
+  contents: read
+
 jobs:
   python:
     runs-on: ubuntu-latest
@@ -24,6 +27,12 @@ jobs:
 
       - name: Tests
         run: uv run pytest -q
+
+      - name: Circuit simulations (ngspice) against the calculations
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y -q libngspice0
+          uv run python scripts/run_simulations.py --no-figure
 
       - name: ArduPilot board file check (pins and DMA)
         run: uv run python scripts/check_hwdef.py

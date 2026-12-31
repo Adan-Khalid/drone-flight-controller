@@ -1,7 +1,7 @@
 (kicad_sch (version 20260306) (generator "eeschema") (generator_version "10.0")
   (uuid "65114fa8-8777-518a-8f70-7e503e250b44")
   (paper "A4")
-  (title_block (title "Drone flight controller") (date "2026-11-16") (rev "1") (company "STM32H743, ArduPilot"))
+  (title_block (title "Drone flight controller") (date "2026-12-31") (rev "A") (company "STM32H743, ArduPilot"))
   (lib_symbols)
   (sheet (at 30.48 40.64) (size 76.2 38.1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (fields_autoplaced yes) (stroke (width 0.1524) (type solid)) (fill (color 0 0 0 0.0000)) (uuid "023280d1-372a-59f3-8cc7-59a95b3e45c4")
     (property "Sheetname" "Power" (at 30.48 39.94 0) (effects (font (size 1.27 1.27)) (justify left bottom)))

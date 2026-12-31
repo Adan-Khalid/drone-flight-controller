@@ -8,6 +8,8 @@ What every calculation in `scripts/design_calcs.py` does, why the design looks t
 
 **Design choice.** 2S to 6S covers small quads (2S to 4S) and larger frames (6S) with one board. Everything downstream (regulator rating, surge clamp, divider ratio) is sized from 26.7 V, not from the nominal 22.2 V.
 
+**Reverse-battery circuit.** A MOSFET in the battery line acts as a switch that only opens for the right polarity. The LM74700-Q1 drives its gate from a small charge pump, and capacitor C1 stores that charge. TI asks for at least 100 nF there and at least 22 nF at the input. The first version of the circuit had exactly 100 nF and no input capacitor. Both are 1 µF now, because a ceramic capacitor loses part of its value when a voltage sits across it (decision D40).
+
 **Rejected.** 3S to 6S only (common on hobby boards) would make the 5 V regulator's low-voltage limit easier but excludes small 2S test quads.
 
 **Questions and short answers.**
@@ -46,7 +48,7 @@ What every calculation in `scripts/design_calcs.py` does, why the design looks t
 
 ## 3. Power budget (`scripts/design_calcs.py`, section 3)
 
-**Maths.** Sum the currents on each rail. The processor rail uses the STM32H743's datasheet current at 480 MHz with all peripherals on: 220 mA typical, 436 mA maximum at 85 °C junction (DS12110 Rev 7, Table 130). The SD card and LEDs get allowances (100 mA and 20 mA) until measured. The 5 V rail adds the CAN transceiver (70 mA maximum when driving the bus), one DroneCAN device (500 mA maximum by the DroneCAN hardware recommendations), and allowances for GPS, telemetry radio and receiver. Total: 1.47 A typical, 1.68 A worst case, under the 2 A design target and the LT8641's 3.5 A rating.
+**Maths.** Sum the currents on each rail. The processor rail uses the STM32H743's datasheet current at 480 MHz with all peripherals on: 220 mA typical, 436 mA maximum at 85 °C junction (DS12110 Rev 7, Table 130). The SD card and LEDs get allowances (100 mA and 20 mA) until measured. The 5 V rail adds the CAN transceiver (70 mA maximum when driving the bus), one DroneCAN device (500 mA maximum by the DroneCAN hardware recommendations), and allowances for GPS, telemetry radio and receiver. Total: 1.47 A typical, 1.68 A worst case, under the 2 A design target and the LT8641's 3.5 A rating. The CAN port was dropped later; its 0.57 A stays in the budget as reserve for an LED strip (decision D37).
 
 **Why counting 3.3 V current at full value on the 5 V rail is safe.** A buck's input current is IOUT VOUT / (VIN η). It is smaller than IOUT whenever the efficiency η is above VOUT/VIN = 66 %, which any working buck at this load exceeds.
 
@@ -65,7 +67,7 @@ What every calculation in `scripts/design_calcs.py` does, why the design looks t
 
 **Questions and short answers.**
 1. *Why is an LDO fine for the sensors but not for the processor?* Dissipation scales with current: 6.6 mA through 1.75 V is 11.5 mW, but 340 mA is 0.6 W.
-2. *Why not run the sensors from the buck too?* Supply noise. The low-noise LDO rejects slow disturbances very well (95 dB at 1 kHz by the datasheet), but an LDO's rejection falls at high frequency, so the regulators' MHz switching ripple is removed by a ferrite bead and capacitors in front of the LDO. That filter is simulated in KiCad's simulator.
+2. *Why not run the sensors from the buck too?* Supply noise. The low-noise LDO rejects slow disturbances very well (95 dB at 1 kHz by the datasheet), but an LDO's rejection falls at high frequency, so the regulators' MHz switching ripple is removed by a 10 Ω resistor and a 10 µF capacitor in front of the LDO. That filter is simulated in KiCad's simulator.
 3. *Where did this problem show up?* In the power-budget calculation before any schematic existed, which is the point of doing the numbers first.
 
 ## 5. Battery voltage sensing (`fcboard/sensing.py`)
@@ -81,14 +83,14 @@ What every calculation in `scripts/design_calcs.py` does, why the design looks t
 
 **Questions and short answers.**
 1. *Why is the capacitor at the ADC pin important?* It supplies the charge for the sample capacitor, so the high source resistance does not cause a sampling error, and it filters noise.
-2. *Why not a much larger ratio?* Resolution: every doubling of the ratio halves the voltage per ADC step.
+2. *Why not a much larger ratio?* Resolution: every doubling of the ratio doubles the battery voltage that one ADC step stands for, so the reading gets coarser.
 3. *What does the divider cost in battery life?* 167 µA at 26.7 V, negligible next to a flight current of tens of amps.
 
 ## 6. Trace widths (`fcboard/traces.py`)
 
 **Maths.** IPC-2221 (as used by KiCad's PCB calculator): I = k ΔT^0.44 A^0.725, A in square mils, k = 0.048 for outer and 0.024 for inner layers. Solving for width at a 10 °C rise: 2 A needs 0.78 mm on a 35 µm outer layer but 4.68 mm on a 15.2 µm inner layer (JLCPCB's default 4-layer stack-up).
 
-**Design choice.** Power is routed on the outer layers or as copper pours; the inner layers carry the ground plane and low-current signals.
+**Design choice.** Power is routed on the outer layers or as copper pours; of the inner layers, one is the ground plane and the other is the +5 V plane with a few short traces.
 
 **Questions and short answers.**
 1. *Why do inner layers need wider traces?* They are thinner in this stack-up (0.5 oz) and cool worse (surrounded by FR-4), hence the lower k.
@@ -97,7 +99,7 @@ What every calculation in `scripts/design_calcs.py` does, why the design looks t
 
 ## 7. DShot600 timing
 
-One bit lasts 1/600 kHz = 1.667 µs and a 16-bit frame 26.67 µs. The motor-signal edges must settle in a small fraction of a bit; this is simulated in KiCad's simulator with the output resistor and the cable to the ESC.
+One bit lasts 1/600 kHz = 1.667 µs and a 16-bit frame 26.67 µs. The motor-signal edges must settle in a small fraction of a bit. The simulation with KiCad's simulator gives 48 ns for the edge at 100 pF ([SIMULATION_GUIDE.md](SIMULATION_GUIDE.md)).
 
 **Question.** *Why does DShot need DMA?* Each bit is a precisely timed pulse width; a timer fed by DMA produces the 16 pulses with no CPU jitter, which is why the pin plan must give every motor timer a DMA stream.
 
@@ -105,11 +107,11 @@ One bit lasts 1/600 kHz = 1.667 µs and a 16-bit frame 26.67 µs. The motor-sign
 
 **Maths.** A resistor R feeding a capacitor C is a first-order low-pass filter with corner fc = 1/(2πRC). With 10 Ω and 10 µF, fc = 1592 Hz. Above the corner the gain falls 20 dB per decade: |H| = 1/sqrt(1 + (f/fc)^2), so at 1.987 MHz the gain is -61.9 dB and at 1.5 MHz -59.5 dB. The DC cost is the drop R x I = 10 Ω x 6.6 mA = 66 mV.
 
-**Design choice.** A resistor instead of a ferrite bead: the sensor current is tiny, so the drop is harmless, and a resistor's behaviour is exactly known, while a bead's impedance depends on frequency and current. Checked in KiCad's simulator (AC analysis).
+**Design choice.** A resistor instead of a ferrite bead: the sensor current is tiny, so the drop is harmless, and a resistor's behaviour is exactly known, while a bead's impedance depends on frequency and current. KiCad's simulator gives the same attenuation as the formula ([comparison.md](../reports/sim/comparison.md)).
 
 **Questions and short answers.**
 1. *Why not use the same RC filter for the processor?* At 0.34 A a 10 Ω resistor would drop 3.4 V; filters with resistors only work for small currents.
-2. *Why will the real attenuation be lower than 60 dB?* The capacitor's series inductance (ESL) makes its impedance rise again at MHz frequencies, and the layout adds inductance; so the capacitor sits right at the LDO pin.
+2. *Does the filter keep getting better at higher frequency?* No. Every capacitor has some inductance (ESL). With an assumed 1 nH the simulated filter is best near 1.6 MHz and gets worse above that. The layout adds inductance, so the capacitor sits right at the LDO pin.
 3. *What does the LDO add?* High rejection of low-frequency disturbances (95 dB at 1 kHz by the datasheet), which the RC filter cannot provide well.
 
 ## 9. Motor output series resistor
@@ -121,7 +123,7 @@ One bit lasts 1/600 kHz = 1.667 µs and a 16-bit frame 26.67 µs. The motor-sign
 **Questions and short answers.**
 1. *Why protect the output pin at all?* ESC wires get pinched and shorted in crashes; an unprotected pin can be damaged by a short.
 2. *What else does the resistor do?* It damps ringing on the wire, because it adds resistance in series with the wire's inductance and capacitance.
-3. *How would you know the resistor is too big?* The edges would take a noticeable fraction of a bit; the KiCad tuning tool shows how far the load can grow before that happens.
+3. *How would you know the resistor is too big?* The edges would take a noticeable fraction of a bit; in the simulation 200 pF already takes 5.8 % of a bit and 500 pF 14.5 %.
 
 ## 10. Pin plan and DMA (`docs/PIN_PLAN.md`, `scripts/check_hwdef.py`)
 
@@ -129,12 +131,12 @@ One bit lasts 1/600 kHz = 1.667 µs and a 16-bit frame 26.67 µs. The motor-sign
 
 **How ArduPilot handles it.** The board file (`hwdef.dat`) lists pins and functions; ArduPilot's `dma_resolver.py` assigns streams. `DMA_NOSHARE` keeps the IMU buses and motor timers on their own streams; UART transmitters may share. If streams run out, the resolver does not stop the build: it writes "can't be resolved for DMA" into the generated `hwdef.h`, which is why `scripts/check_hwdef.py` searches for that line.
 
-**Design choice.** Start from the Matek H743 board files (same chip and package, flying with ArduPilot) instead of a blank sheet, change only what this board needs, and prove the result with ArduPilot's own processor at a pinned commit. Result: every peripheral has DMA; each motor timer's update and capture requests share one stream that nothing else uses.
+**Design choice.** Start from the Matek H743 board files (same chip and package, flying with ArduPilot) instead of a blank sheet, change only what this board needs, and prove the result with ArduPilot's own processor at a pinned commit. Result: every peripheral that asks for DMA has it (ESC telemetry is set to run without it, because it is slow); each motor timer's update and capture requests share one stream that nothing else uses.
 
 **Questions and short answers.**
 1. *Why can't any pin drive any motor?* A motor output must be a timer channel, and the timer needs a free DMA stream for DShot; only certain pins connect to timer channels.
 2. *Why put the two IMUs on separate SPI buses?* So that a fault or slow transfer on one bus cannot stall the other sensor, and each bus gets its own DMA streams.
-3. *What does CubeMX add if ArduPilot already checks DMA?* It checks the pin and peripheral choices and the clock tree in ST's own tool; ArduPilot's check covers the DMA plan.
+3. *What does ArduPilot's check not cover?* Whether the pins are wired to the right parts. That is the job of the pin-by-pin netlist check in section 11. The clock setup is ArduPilot's own for an 8 MHz crystal, the same as on the Matek H743.
 
 ## 11. Schematic from a circuit description (`hardware/gen/circuit.py`, `build_schematic.py`, `check_netlist.py`)
 
@@ -142,44 +144,45 @@ One bit lasts 1/600 kHz = 1.667 µs and a 16-bit frame 26.67 µs. The motor-sign
 
 **How it works here.** `circuit.py` lists every part with its value, footprint, LCSC number and a map from pin number to net name. `build_schematic.py` turns that into four KiCad sheets (power, processor, sensors, connectors): each connected pin gets a short wire and a net label, a power symbol, or a no-connect flag, and parts are grouped in titled boxes by function. Two checks follow. KiCad's electrical rules check (ERC) catches problems such as two outputs driving one net or an input left floating. Then `check_netlist.py` exports KiCad's own netlist and compares every pin with `circuit.py`, which catches what ERC cannot see: a pin on a valid but wrong net.
 
-**Design choices.** Labels on every pin instead of drawn wires: the layout is generated, so drawn wires would cross and bend unpredictably, while named nets read the same at any size. The BMI088 symbol is KiCad's with SDO1 and SDO2 changed to tri-state, because Bosch's SPI diagram joins them on one MISO line; with the stock "output" type ERC reports a false conflict. The DPS368's SDO pin is "passive" because on this board it only sets the I2C address.
+**Design choices.** The power sheet is drawn with wires, because a regulator is easiest to understand when you can follow the current from input to output; the positions are in `drawings.py`. The other sheets use named labels: most of their nets go from the processor to one other part, and a hundred wires leaving one chip would be hard to read. The BMI088 symbol is KiCad's with SDO1 and SDO2 changed to tri-state, because Bosch's SPI diagram joins them on one MISO line; with the stock "output" type ERC reports a false conflict. The DPS368's SDO pin is "passive" because on this board it only sets the I2C address.
 
-**Alternatives rejected.** Drawing by hand in KiCad (not reproducible, slow to review); a netlist with no schematic (no readable drawing for reviewers or for the Altium redraw).
+**Alternatives rejected.** Drawing by hand in KiCad (not reproducible, slow to review); a netlist with no schematic (no readable drawing for reviewers).
 
 **Questions and short answers.**
 1. *What does ERC check, and what does it miss?* Pin-type conflicts (output to output, undriven inputs, unconnected pins). It cannot know that a correctly typed pin is on the wrong net, which is why the netlist is also compared pin by pin.
 2. *What is a PWR_FLAG for?* It tells ERC that a net is driven by something outside the schematic (a battery connector, a regulator output pin typed as passive), so power inputs on that net are not reported as undriven.
 3. *Why tri-state rather than switching the check off?* The pin type then describes the real chip: each SDO lets go of the line while its chip select is high, so a genuine conflict elsewhere would still be caught.
 
-## 12. Placement (`hardware/gen/build_board.py`)
+## 12. Placement (`hardware/gen/layout.py`, `docs/LAYOUT_PLAN.md`)
 
-**The problem.** 130 parts on 36 x 36 mm, inside a 30.5 mm mounting pattern, with five connectors and a microSD socket. The courtyards (each part's keep-clear outline) cover most of both sides, and what is left must carry about 400 connections.
+**The problem.** 113 parts on 36 x 36 mm, inside a 30.5 mm mounting pattern, with four edge connectors and a microSD socket. The placement decides whether the board can be routed at all, and whether the regulators and the crystal work well.
 
-**How it works here.** Large parts are placed by hand in a table: processor in the middle of the top, the 5 V regulator along the west edge next to the battery connector, connectors on the edges with their openings outwards, IMUs and barometer underneath near the centre, microSD underneath on the east edge. Every other part is placed by a greedy search: starting from the pins it connects to (or the pin named for a decoupling capacitor), it spirals outwards in 0.25 mm steps and takes the first spot where its courtyard touches nothing, stays inside the outline and keeps clear of the M3 hardware and of through-hole pegs coming through from the other side.
+**How it works here.** Every part has a fixed position in one table. The order of thought was: connectors on the edges where their cables leave; then the power path along the west side in the order the current flows; then the parts that must touch the processor (crystal, decoupling capacitors); then the sensors underneath near the centre; then everything else beside the pins it serves. `build_board.py` checks that no courtyards overlap and that nothing stands on the screws.
 
-**Design choices.** Decoupling capacitors first, each aimed at its own supply pin, because their benefit falls with the length of the loop from capacitor to pin and back through ground. IMUs near the board centre, where the board flexes least and rotation adds the least acceleration (a = ω²r grows with distance r from the centre). The switching regulator in a corner, away from the sensors.
+**What went wrong first.** An earlier version placed only the big parts by hand and let a script put each small part at the nearest free spot. It looked tidy but was poor engineering: the crystal ended up 9 mm from its pins and an input capacitor sat on the other side of the board from its regulator. No router can repair that. So I moved every part by the rules above.
 
-**Alternatives rejected.** Placing every part by hand (hours per iteration, and every later change means moving parts again); KiCad's built-in spreading tools (they spread parts apart but do not place them next to the pins they serve).
-
-**Questions and short answers.**
-1. *Why must a decoupling capacitor sit close to its pin?* The fast current a chip draws when it switches comes from the nearest charge store; the loop's inductance, which grows with the loop's length and area, limits how fast the capacitor can supply it.
-2. *What is a courtyard?* The area a part needs around its pads for assembly and rework; overlapping courtyards are a DRC error.
-3. *Why do the USB connector's pegs matter for the bottom side?* They are through-hole: they come out under the board, so nothing can be placed there.
-
-## 13. Ground fan-out and routing (`hardware/gen/route_board.py`, `finish_board.py`)
-
-**The problem.** Every part needs a ground connection with a short return path, and the remaining nets must be routed on four layers without breaking the clearance rules.
-
-**How it works here.** The stack-up is signal, ground plane, mixed (signals plus a 5 V pour), signal. Before routing, a script gives every surface ground pad a short track and a via down to the solid ground plane on inner layer 1, searching outwards from the pad (inwards, under the body, for the processor's ground pins); 3.3 V pads get the same escape vias. Freerouting then routes everything except ground through KiCad's Specctra export. After import, ground is poured on both outer layers, 5 V on inner layer 2 (it carries up to 2 A to the connectors), and local pours are added on the battery-side power nets.
-
-**Design choices.** A solid ground plane right under the top layer gives each signal a return path directly beneath it, which keeps loops small and emissions low. Ground is left out of the autorouter because the plane already connects it; routing it as tracks would waste the space the signals need. A 0.3 mm keepout ring inside the outline keeps routes clear of the edge, because the router does not know KiCad's edge rule.
-
-**What went wrong first, and what fixed it.** The first full route left about half the connections open. Four causes, each found by looking at the board, not at the router's score: (1) Freerouting's fan-out pre-pass put an escape via 2.5 to 4.5 mm from every surface pin, which filled the board, so it is switched off and only ground and 3.3 V get escape vias, placed by my own script; (2) 0.127 mm rules and 0.5 mm vias were looser than needed, so the rules moved to 0.1 mm and 0.45 / 0.2 mm vias, still inside JLCPCB's published limits and at no extra cost; (3) the inner signal layer was nearly empty while pins could not reach it, because decoupling capacitors stood shoulder to shoulder against the processor's pins: a 1.2 mm escape band now keeps small parts back from the processor, so each pin has room for a short trace and a via; (4) the router's automatic neck-down drew 0.075 mm tracks, under the 0.09 mm limit, so it is off. The router's command-line build also crashed after its first pass (a packaging bug), so the Java build runs instead.
-
-**Alternatives rejected.** Routing everything by hand (the right choice for a production board, too slow for a first full layout); a 6-layer board (more routing room, but a new quote and more cost for a first prototype).
+**Alternatives rejected.** Automatic placement (it sees distance, not current loops); all parts on one side (they do not fit).
 
 **Questions and short answers.**
-1. *Where does the return current of a fast signal flow?* In the plane directly under the trace, because that path has the lowest inductance; a gap in the plane forces a detour and a bigger loop.
-2. *Why one via per ground pad instead of shared vias?* Each shared via adds inductance to every pad that uses it; separate vias keep each part's ground path short.
-3. *What does DRC prove, and what not?* Clearances, widths, connectivity and that the board matches the schematic. It says nothing about signal quality, heat or whether the design works; that needs simulation and the bench.
-4. *The autorouter left connections open, but the inner layer was empty. Why?* Escape, not capacity: the pins had no room for a trace and via before the next part. Move parts back or add escape vias, then route again.
+1. *Why do the two input capacitors of the 5 V regulator sit so close to it?* The regulator switches the input current on and off two million times a second. That pulsing current flows in the loop from capacitor to chip and back. A small loop has little inductance, so it makes little voltage spike and little radio noise.
+2. *Why is the crystal next to the processor with nothing between its pads?* Its signal is small and its pins are high impedance, so extra trace adds stray capacitance (which shifts the frequency) and picks up noise.
+3. *Why does the board have both a battery connector and battery solder pads?* One pin of the connector is rated 1 A. The board needs the same power from any pack, so a lower voltage means more current: 0.83 A from an empty 4S pack, but 1.67 A from an empty 2S pack. The bare pads take thicker wires and do not have that limit.
+4. *What are the three bare copper dots on each side for?* They are fiducials. The assembly machine's camera finds them and corrects for a shifted or turned board before it places the fine-pitch parts. Three dots that are not symmetric also show which way round the board lies.
+5. *Why are the motion sensors near the centre and not beside a regulator?* The centre bends least and sees the least extra acceleration when the drone turns (a = ω²r). Heat makes gyroscopes drift, and inductors make magnetic noise.
+
+## 13. Routing (`hardware/gen/copper.py`, `route_board.py`, `router.cpp`, `finish_board.py`)
+
+**The problem.** 81 nets must be joined on two signal layers without breaking a clearance rule and without cutting the ground plane.
+
+**How it works here.** Three steps. (1) The copper that decides whether the board works is drawn by hand, as coordinates: battery path, both regulators, crystal, USB pair, and the processor's supply pins to their capacitors. (2) A small router I can read in one file joins everything else. It puts a 0.05 mm grid over the board and finds the cheapest path for each net, where a via costs as much as 0.8 mm of trace. In the first round nets may overlap. After each round every shared spot becomes more expensive, so a net that has another way moves, and the net that has no other way keeps the spot. This method is called negotiated congestion (PathFinder, McMurchie and Ebeling, 1995). After about 15 to 30 rounds no spot is shared. Two vias of one net may touch electrically, but their drill holes may not come closer than 0.2 mm. The first version of the router missed that rule and KiCad's check found it, so now a path that breaks it is searched again. (3) Ground is poured on both outer layers and tied to the ground plane with vias.
+
+**Design choices.** No trace runs on the ground layer. Ground and supply pins stop at a via into their own plane, so they need no long traces. The sensor buses and the microSD lines may not cross the gap between the 5 V and 3.3 V copper, because their return current could not follow them there.
+
+**What it replaced.** Freerouting left 15 to 21 connections open on the old placement and crashed in its command-line version. With the new placement and this router nothing is left open. I changed both, so I cannot say how much each one helped.
+
+**Questions and short answers.**
+1. *Where does the return current of a fast signal flow?* In the plane directly under the trace, because that path has the lowest inductance. A gap in the plane forces a detour and a bigger loop.
+2. *Why may nets overlap in the first rounds?* If the first net simply blocked the others, the result would depend on luck in the order. Letting them compete by price finds which net really needs the spot.
+3. *What does the design rule check prove, and what not?* Clearances, widths, that everything is connected, and that the board matches the schematic. It says nothing about noise, heat or whether the circuit works. That needs a real board on the bench.
+4. *How wide must the 5 V copper be?* The worst case is 1.68 A. The IPC-2221 formula gives about 0.6 mm on an outer layer for a 10 °C rise. `check_layout.py` measures the narrowest place of every power path and lists any that is too narrow for its load. It found one, the output of the 5 V switch, and I widened it.
+5. *Why do vias that stand close together hurt a ground plane?* Each via needs a clear ring in the plane. When the rings touch they join into one slot, and return current has to go around it. My first battery vias made a 5.6 mm slot. With at least 1 mm between them the copper continues, and the longest opening is now less than half of that (`reports/hardware/layout_check.md`).

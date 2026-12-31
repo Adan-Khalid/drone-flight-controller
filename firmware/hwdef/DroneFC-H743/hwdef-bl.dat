@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 # Bootloader hardware definition for DroneFC-H743 (derived from ArduPilot's MatekH743 bootloader file).
-# DRAFT, checked against the schematic before the first build.
+# Designed, not built. Same pins as hwdef.dat for the ports the bootloader uses.
 
 MCU STM32H7xx STM32H743xx
 

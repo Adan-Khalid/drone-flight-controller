@@ -1,61 +1,197 @@
 {
   "summary": {
     "part_types": 45,
-    "parts_placed": 93,
-    "smt_joints_per_board": 430,
-    "parts_cost_per_board_usd": 55.38,
+    "parts_placed": 94,
+    "smt_joints_per_board": 415,
+    "parts_cost_per_board_usd": 51.78,
     "lcsc_data_fetched": [
-      "2026-11-17"
+      "2026-12-31"
     ],
     "unpriced": [],
     "zero_lcsc_stock": [
-      "C29823 (1206B475K500NT)",
-      "C15849 (CL10A105KB8NNNC)"
+      "C15849 (CL10A105KB8NNNC)",
+      "C114218 (DM3AT-SF-PEJM5)",
+      "C840100 (CSD18543Q3A)",
+      "C22859 (0603WAF100JT5E)"
     ],
     "estimates": [
       {
         "boards_assembled": 2,
         "shipping": "shipping_epost_0_15kg",
         "pcb": 24.7,
-        "assembly_fees": 171.09,
-        "parts": 110.76,
+        "assembly_fees": 171.04,
+        "parts": 103.56,
         "shipping_usd": 11.69,
-        "total": 318.24
+        "total": 310.99
       },
       {
         "boards_assembled": 2,
         "shipping": "shipping_dhl_0_15kg",
         "pcb": 24.7,
-        "assembly_fees": 171.09,
-        "parts": 110.76,
+        "assembly_fees": 171.04,
+        "parts": 103.56,
         "shipping_usd": 35.46,
-        "total": 342.01
+        "total": 334.76
       },
       {
         "boards_assembled": 5,
         "shipping": "shipping_epost_0_15kg",
         "pcb": 24.7,
-        "assembly_fees": 197.75,
-        "parts": 276.9,
+        "assembly_fees": 197.63,
+        "parts": 258.9,
         "shipping_usd": 11.69,
-        "total": 511.04
+        "total": 492.92
       },
       {
         "boards_assembled": 5,
         "shipping": "shipping_dhl_0_15kg",
         "pcb": 24.7,
-        "assembly_fees": 197.75,
-        "parts": 276.9,
+        "assembly_fees": 197.63,
+        "parts": 258.9,
         "shipping_usd": 35.46,
-        "total": 534.81
+        "total": 516.69
       }
     ]
   },
   "lines": [
     {
-      "lcsc": "C1525",
+      "lcsc": "C52923",
       "refs": [
         "C1",
+        "C7",
+        "C10",
+        "C17",
+        "C18",
+        "C27"
+      ],
+      "qty": 6,
+      "value": "1uF",
+      "footprint": "C_0402_1005Metric",
+      "model": "CL05A105KA5NQNC",
+      "maker": "Samsung Electro-Mechanics",
+      "stock": 3226700,
+      "min_buy": 100,
+      "unit_usd": 0.004,
+      "line_usd": 0.024
+    },
+    {
+      "lcsc": "C15850",
+      "refs": [
+        "C11",
+        "C14",
+        "C15",
+        "C16",
+        "C26",
+        "C40"
+      ],
+      "qty": 6,
+      "value": "10uF",
+      "footprint": "C_0805_2012Metric",
+      "model": "CL21A106KAYNNNE",
+      "maker": "Samsung Electro-Mechanics",
+      "stock": 1406700,
+      "min_buy": 20,
+      "unit_usd": 0.0194,
+      "line_usd": 0.1164
+    },
+    {
+      "lcsc": "C1576",
+      "refs": [
+        "C13"
+      ],
+      "qty": 1,
+      "value": "6.8pF",
+      "footprint": "C_0402_1005Metric",
+      "model": "0402CG6R8C500NT",
+      "maker": "FH",
+      "stock": 45600,
+      "min_buy": 100,
+      "unit_usd": 0.0017,
+      "line_usd": 0.0017
+    },
+    {
+      "lcsc": "C29823",
+      "refs": [
+        "C2",
+        "C12"
+      ],
+      "qty": 2,
+      "value": "4.7uF",
+      "footprint": "C_1206_3216Metric",
+      "model": "1206B475K500NT",
+      "maker": "FH",
+      "stock": 290550,
+      "min_buy": 10,
+      "unit_usd": 0.0565,
+      "line_usd": 0.113
+    },
+    {
+      "lcsc": "C23630",
+      "refs": [
+        "C29",
+        "C30"
+      ],
+      "qty": 2,
+      "value": "2.2uF",
+      "footprint": "C_0603_1608Metric",
+      "model": "CL10A225KO8NNNC",
+      "maker": "Samsung Electro-Mechanics",
+      "stock": 115900,
+      "min_buy": 50,
+      "unit_usd": 0.0063,
+      "line_usd": 0.0126
+    },
+    {
+      "lcsc": "C1548",
+      "refs": [
+        "C32",
+        "C33"
+      ],
+      "qty": 2,
+      "value": "15pF",
+      "footprint": "C_0402_1005Metric",
+      "model": "0402CG150J500NT",
+      "maker": "FH",
+      "stock": 613800,
+      "min_buy": 100,
+      "unit_usd": 0.0016,
+      "line_usd": 0.0032
+    },
+    {
+      "lcsc": "C15849",
+      "refs": [
+        "C42",
+        "C3",
+        "C4"
+      ],
+      "qty": 3,
+      "value": "1uF",
+      "footprint": "C_0603_1608Metric",
+      "model": "CL10A105KB8NNNC",
+      "maker": "Samsung Electro-Mechanics",
+      "stock": 0,
+      "min_buy": 50,
+      "unit_usd": 0.0088,
+      "line_usd": 0.0264
+    },
+    {
+      "lcsc": "C15195",
+      "refs": [
+        "C5"
+      ],
+      "qty": 1,
+      "value": "10nF",
+      "footprint": "C_0402_1005Metric",
+      "model": "CL05B103KB5NNNC",
+      "maker": "Samsung Electro-Mechanics",
+      "stock": 55000,
+      "min_buy": 100,
+      "unit_usd": 0.0037,
+      "line_usd": 0.0037
+    },
+    {
+      "lcsc": "C1525",
+      "refs": [
         "C6",
         "C19",
         "C20",
@@ -74,148 +210,15 @@
         "C39",
         "C41"
       ],
-      "qty": 18,
+      "qty": 17,
       "value": "100nF",
       "footprint": "C_0402_1005Metric",
       "model": "CL05B104KO5NNNC",
       "maker": "Samsung Electro-Mechanics",
-      "stock": 4629000,
+      "stock": 6037700,
       "min_buy": 100,
-      "unit_usd": 0.0024,
-      "line_usd": 0.0432
-    },
-    {
-      "lcsc": "C15850",
-      "refs": [
-        "C11",
-        "C14",
-        "C15",
-        "C16",
-        "C26",
-        "C40"
-      ],
-      "qty": 6,
-      "value": "10uF",
-      "footprint": "C_0805_2012Metric",
-      "model": "CL21A106KAYNNNE",
-      "maker": "Samsung Electro-Mechanics",
-      "stock": 1836140,
-      "min_buy": 20,
-      "unit_usd": 0.0314,
-      "line_usd": 0.1884
-    },
-    {
-      "lcsc": "C1576",
-      "refs": [
-        "C13"
-      ],
-      "qty": 1,
-      "value": "6.8pF",
-      "footprint": "C_0402_1005Metric",
-      "model": "0402CG6R8C500NT",
-      "maker": "FH",
-      "stock": 104600,
-      "min_buy": 100,
-      "unit_usd": 0.0023,
-      "line_usd": 0.0023
-    },
-    {
-      "lcsc": "C29823",
-      "refs": [
-        "C2",
-        "C12"
-      ],
-      "qty": 2,
-      "value": "4.7uF",
-      "footprint": "C_1206_3216Metric",
-      "model": "1206B475K500NT",
-      "maker": "FH",
-      "stock": 0,
-      "min_buy": 10,
-      "unit_usd": 0.0803,
-      "line_usd": 0.1606
-    },
-    {
-      "lcsc": "C23630",
-      "refs": [
-        "C29",
-        "C30"
-      ],
-      "qty": 2,
-      "value": "2.2uF",
-      "footprint": "C_0603_1608Metric",
-      "model": "CL10A225KO8NNNC",
-      "maker": "Samsung Electro-Mechanics",
-      "stock": 718400,
-      "min_buy": 50,
-      "unit_usd": 0.0101,
-      "line_usd": 0.0202
-    },
-    {
-      "lcsc": "C15849",
-      "refs": [
-        "C3",
-        "C4"
-      ],
-      "qty": 2,
-      "value": "1uF",
-      "footprint": "C_0603_1608Metric",
-      "model": "CL10A105KB8NNNC",
-      "maker": "Samsung Electro-Mechanics",
-      "stock": 0,
-      "min_buy": 50,
-      "unit_usd": 0.0147,
-      "line_usd": 0.0294
-    },
-    {
-      "lcsc": "C1548",
-      "refs": [
-        "C32",
-        "C33"
-      ],
-      "qty": 2,
-      "value": "15pF",
-      "footprint": "C_0402_1005Metric",
-      "model": "0402CG150J500NT",
-      "maker": "FH",
-      "stock": 237600,
-      "min_buy": 100,
-      "unit_usd": 0.0026,
-      "line_usd": 0.0052
-    },
-    {
-      "lcsc": "C15195",
-      "refs": [
-        "C5"
-      ],
-      "qty": 1,
-      "value": "10nF",
-      "footprint": "C_0402_1005Metric",
-      "model": "CL05B103KB5NNNC",
-      "maker": "Samsung Electro-Mechanics",
-      "stock": 1510400,
-      "min_buy": 100,
-      "unit_usd": 0.0038,
-      "line_usd": 0.0038
-    },
-    {
-      "lcsc": "C52923",
-      "refs": [
-        "C7",
-        "C10",
-        "C17",
-        "C18",
-        "C27"
-      ],
-      "qty": 5,
-      "value": "1uF",
-      "footprint": "C_0402_1005Metric",
-      "model": "CL05A105KA5NQNC",
-      "maker": "Samsung Electro-Mechanics",
-      "stock": 301800,
-      "min_buy": 100,
-      "unit_usd": 0.0056,
-      "line_usd": 0.028
+      "unit_usd": 0.0021,
+      "line_usd": 0.0357
     },
     {
       "lcsc": "C1569",
@@ -227,10 +230,10 @@
       "footprint": "C_0402_1005Metric",
       "model": "0402CG4R7C500NT",
       "maker": "FH",
-      "stock": 299600,
+      "stock": 165400,
       "min_buy": 100,
-      "unit_usd": 0.0058,
-      "line_usd": 0.0058
+      "unit_usd": 0.0061,
+      "line_usd": 0.0061
     },
     {
       "lcsc": "C77101",
@@ -242,10 +245,10 @@
       "footprint": "C_1210_3225Metric",
       "model": "GRM32ER61C476KE15L",
       "maker": "muRata",
-      "stock": 28585,
+      "stock": 139420,
       "min_buy": 5,
-      "unit_usd": 0.2181,
-      "line_usd": 0.2181
+      "unit_usd": 0.2013,
+      "line_usd": 0.2013
     },
     {
       "lcsc": "C83851",
@@ -257,10 +260,10 @@
       "footprint": "D_SMB",
       "model": "SMBJ30A",
       "maker": "Littelfuse",
-      "stock": 15840,
+      "stock": 15645,
       "min_buy": 5,
-      "unit_usd": 0.1278,
-      "line_usd": 0.1278
+      "unit_usd": 0.1297,
+      "line_usd": 0.1297
     },
     {
       "lcsc": "C2286",
@@ -272,10 +275,10 @@
       "footprint": "LED_0603_1608Metric",
       "model": "KT-0603R",
       "maker": "Hubei KENTO Elec",
-      "stock": 6098300,
+      "stock": 5956300,
       "min_buy": 100,
-      "unit_usd": 0.0077,
-      "line_usd": 0.0077
+      "unit_usd": 0.0078,
+      "line_usd": 0.0078
     },
     {
       "lcsc": "C2290",
@@ -287,10 +290,10 @@
       "footprint": "LED_0603_1608Metric",
       "model": "KT-0603W",
       "maker": "Hubei KENTO Elec",
-      "stock": 1583150,
+      "stock": 1460850,
       "min_buy": 50,
-      "unit_usd": 0.0124,
-      "line_usd": 0.0124
+      "unit_usd": 0.0123,
+      "line_usd": 0.0123
     },
     {
       "lcsc": "C160407",
@@ -302,10 +305,10 @@
       "footprint": "JST_SH_SM08B-SRSS-TB_1x08-1MP_P1.00mm_Horizontal",
       "model": "SM08B-SRSS-TB(LF)(SN)",
       "maker": "JST",
-      "stock": 159150,
+      "stock": 44935,
       "min_buy": 5,
-      "unit_usd": 0.3144,
-      "line_usd": 0.3144
+      "unit_usd": 0.3145,
+      "line_usd": 0.3145
     },
     {
       "lcsc": "C114218",
@@ -317,10 +320,10 @@
       "footprint": "microSD_HC_Hirose_DM3AT-SF-PEJM5",
       "model": "DM3AT-SF-PEJM5",
       "maker": "HRS",
-      "stock": 13802,
+      "stock": 0,
       "min_buy": 1,
-      "unit_usd": 1.4042,
-      "line_usd": 1.4042
+      "unit_usd": 1.3999,
+      "line_usd": 1.3999
     },
     {
       "lcsc": "C165948",
@@ -329,10 +332,10 @@
       ],
       "qty": 1,
       "value": "USB-C",
-      "footprint": "USB_C_Receptacle_HRO_TYPE-C-31-M-12",
+      "footprint": "USB_C_Receptacle_HRO_TYPE-C-31-M-12_EdgeTrim",
       "model": "TYPE-C-31-M-12",
       "maker": "Korean Hroparts Elec",
-      "stock": 492595,
+      "stock": 124955,
       "min_buy": 5,
       "unit_usd": 0.1888,
       "line_usd": 0.1888
@@ -348,10 +351,10 @@
       "footprint": "JST_GH_SM06B-GHS-TB_1x06-1MP_P1.25mm_Horizontal",
       "model": "SM06B-GHS-TB(LF)(SN)",
       "maker": "JST",
-      "stock": 25840,
+      "stock": 31815,
       "min_buy": 5,
-      "unit_usd": 0.3091,
-      "line_usd": 0.6182
+      "unit_usd": 0.2629,
+      "line_usd": 0.5258
     },
     {
       "lcsc": "C3151182",
@@ -363,10 +366,10 @@
       "footprint": "L_Coilcraft_XAL4020-XXX",
       "model": "XAL4020-222MEC",
       "maker": "Coilcraft",
-      "stock": 13262,
+      "stock": 8147,
       "min_buy": 1,
-      "unit_usd": 2.229,
-      "line_usd": 2.229
+      "unit_usd": 1.499,
+      "line_usd": 1.499
     },
     {
       "lcsc": "C79317",
@@ -378,10 +381,10 @@
       "footprint": "L_Murata_DFE201610P",
       "model": "DFE201612P-2R2M=P2",
       "maker": "muRata",
-      "stock": 5495,
+      "stock": 5015,
       "min_buy": 5,
-      "unit_usd": 0.0959,
-      "line_usd": 0.0959
+      "unit_usd": 0.1053,
+      "line_usd": 0.1053
     },
     {
       "lcsc": "C840100",
@@ -393,10 +396,10 @@
       "footprint": "TI_VSON-8_3.3x3.3mm_P0.65mm_NexFET_GatePad0.47mm",
       "model": "CSD18543Q3A",
       "maker": "TI",
-      "stock": 763,
+      "stock": 0,
       "min_buy": 1,
-      "unit_usd": 1.3469,
-      "line_usd": 1.3469
+      "unit_usd": 1.594,
+      "line_usd": 1.594
     },
     {
       "lcsc": "C25859",
@@ -408,10 +411,10 @@
       "footprint": "R_0402_1005Metric",
       "model": "0402WGF1822TCE",
       "maker": "UNI-ROYAL",
-      "stock": 15800,
+      "stock": 80900,
       "min_buy": 100,
-      "unit_usd": 0.0012,
-      "line_usd": 0.0012
+      "unit_usd": 0.0011,
+      "line_usd": 0.0011
     },
     {
       "lcsc": "C25744",
@@ -431,10 +434,10 @@
       "footprint": "R_0402_1005Metric",
       "model": "0402WGF1002TCE",
       "maker": "UNI-ROYAL",
-      "stock": 4070400,
+      "stock": 10983300,
       "min_buy": 100,
-      "unit_usd": 0.0015,
-      "line_usd": 0.0135
+      "unit_usd": 0.0009,
+      "line_usd": 0.0081
     },
     {
       "lcsc": "C11702",
@@ -448,10 +451,10 @@
       "footprint": "R_0402_1005Metric",
       "model": "0402WGF1001TCE",
       "maker": "UNI-ROYAL",
-      "stock": 17422000,
+      "stock": 2912600,
       "min_buy": 100,
-      "unit_usd": 0.0013,
-      "line_usd": 0.0039
+      "unit_usd": 0.0009,
+      "line_usd": 0.0027
     },
     {
       "lcsc": "C26083",
@@ -463,10 +466,10 @@
       "footprint": "R_0402_1005Metric",
       "model": "0402WGF1004TCE",
       "maker": "UNI-ROYAL",
-      "stock": 1011300,
+      "stock": 1770300,
       "min_buy": 100,
-      "unit_usd": 0.0011,
-      "line_usd": 0.0011
+      "unit_usd": 0.001,
+      "line_usd": 0.001
     },
     {
       "lcsc": "C25905",
@@ -479,10 +482,10 @@
       "footprint": "R_0402_1005Metric",
       "model": "0402WGF5101TCE",
       "maker": "UNI-ROYAL",
-      "stock": 1271800,
+      "stock": 3197500,
       "min_buy": 100,
-      "unit_usd": 0.0014,
-      "line_usd": 0.0028
+      "unit_usd": 0.0008,
+      "line_usd": 0.0016
     },
     {
       "lcsc": "C25867",
@@ -495,10 +498,10 @@
       "footprint": "R_0402_1005Metric",
       "model": "0402WGF1501TCE",
       "maker": "UNI-ROYAL",
-      "stock": 316100,
+      "stock": 308300,
       "min_buy": 100,
-      "unit_usd": 0.0029,
-      "line_usd": 0.0058
+      "unit_usd": 0.0018,
+      "line_usd": 0.0036
     },
     {
       "lcsc": "C25091",
@@ -514,10 +517,10 @@
       "footprint": "R_0402_1005Metric",
       "model": "0402WGF2200TCE",
       "maker": "UNI-ROYAL",
-      "stock": 919500,
+      "stock": 414500,
       "min_buy": 100,
-      "unit_usd": 0.0019,
-      "line_usd": 0.0095
+      "unit_usd": 0.0016,
+      "line_usd": 0.008
     },
     {
       "lcsc": "C270632",
@@ -529,10 +532,10 @@
       "footprint": "R_0402_1005Metric",
       "model": "0402WGF1913TCE",
       "maker": "UNI-ROYAL",
-      "stock": 25700,
+      "stock": 19000,
       "min_buy": 100,
-      "unit_usd": 0.0012,
-      "line_usd": 0.0012
+      "unit_usd": 0.0011,
+      "line_usd": 0.0011
     },
     {
       "lcsc": "C25741",
@@ -545,10 +548,10 @@
       "footprint": "R_0402_1005Metric",
       "model": "0402WGF1003TCE",
       "maker": "UNI-ROYAL",
-      "stock": 1767100,
+      "stock": 4162900,
       "min_buy": 100,
-      "unit_usd": 0.0009,
-      "line_usd": 0.0018
+      "unit_usd": 0.001,
+      "line_usd": 0.002
     },
     {
       "lcsc": "C26972",
@@ -560,7 +563,7 @@
       "footprint": "R_0402_1005Metric",
       "model": "0402WGF2872TCE",
       "maker": "UNI-ROYAL",
-      "stock": 41100,
+      "stock": 19000,
       "min_buy": 100,
       "unit_usd": 0.0014,
       "line_usd": 0.0014
@@ -575,10 +578,10 @@
       "footprint": "R_0402_1005Metric",
       "model": "0402WGF4533TCE",
       "maker": "UNI-ROYAL",
-      "stock": 669300,
+      "stock": 480100,
       "min_buy": 100,
-      "unit_usd": 0.0016,
-      "line_usd": 0.0016
+      "unit_usd": 0.0015,
+      "line_usd": 0.0015
     },
     {
       "lcsc": "C22859",
@@ -590,10 +593,10 @@
       "footprint": "R_0603_1608Metric",
       "model": "0603WAF100JT5E",
       "maker": "UNI-ROYAL",
-      "stock": 964620,
+      "stock": 0,
       "min_buy": 20,
-      "unit_usd": 0.0019,
-      "line_usd": 0.0019
+      "unit_usd": 0.0014,
+      "line_usd": 0.0014
     },
     {
       "lcsc": "C25755",
@@ -605,10 +608,10 @@
       "footprint": "R_0402_1005Metric",
       "model": "0402WGF1503TCE",
       "maker": "UNI-ROYAL",
-      "stock": 776200,
+      "stock": 296300,
       "min_buy": 100,
-      "unit_usd": 0.0011,
-      "line_usd": 0.0011
+      "unit_usd": 0.0012,
+      "line_usd": 0.0012
     },
     {
       "lcsc": "C2941042",
@@ -620,10 +623,10 @@
       "footprint": "SOT-23-6",
       "model": "LM74700QDBVRQ1",
       "maker": "TI",
-      "stock": 11093,
+      "stock": 4208,
       "min_buy": 1,
-      "unit_usd": 2.7592,
-      "line_usd": 2.7592
+      "unit_usd": 1.9813,
+      "line_usd": 1.9813
     },
     {
       "lcsc": "C3232508",
@@ -635,10 +638,10 @@
       "footprint": "Infineon_PG-VLGA-8_2x2.5mm_P0.65mm_DPS368",
       "model": "DPS368XTSA1",
       "maker": "Infineon",
-      "stock": 10783,
+      "stock": 3912,
       "min_buy": 1,
-      "unit_usd": 4.4253,
-      "line_usd": 4.4253
+      "unit_usd": 4.4007,
+      "line_usd": 4.4007
     },
     {
       "lcsc": "C462660",
@@ -650,10 +653,10 @@
       "footprint": "ADI_UDC-18_3x4mm_P0.5mm_LT8641",
       "model": "LT8641EUDC#TRPBF",
       "maker": "ADI",
-      "stock": 3006,
+      "stock": 1303,
       "min_buy": 1,
-      "unit_usd": 11.2081,
-      "line_usd": 11.2081
+      "unit_usd": 11.3167,
+      "line_usd": 11.3167
     },
     {
       "lcsc": "C3235557",
@@ -665,7 +668,7 @@
       "footprint": "SOT-583-8",
       "model": "TPS2116DRLR",
       "maker": "TI",
-      "stock": 60979,
+      "stock": 18256,
       "min_buy": 1,
       "unit_usd": 0.3803,
       "line_usd": 0.3803
@@ -680,10 +683,10 @@
       "footprint": "SOT-23-5",
       "model": "TLV62569DBVR",
       "maker": "TI",
-      "stock": 617180,
+      "stock": 447785,
       "min_buy": 5,
-      "unit_usd": 0.0681,
-      "line_usd": 0.0681
+      "unit_usd": 0.0758,
+      "line_usd": 0.0758
     },
     {
       "lcsc": "C2862740",
@@ -695,10 +698,10 @@
       "footprint": "SOT-23-5",
       "model": "TPS7A2033PDBVR",
       "maker": "TI",
-      "stock": 116065,
+      "stock": 61965,
       "min_buy": 5,
-      "unit_usd": 0.2044,
-      "line_usd": 0.2044
+      "unit_usd": 0.193,
+      "line_usd": 0.193
     },
     {
       "lcsc": "C7519",
@@ -710,10 +713,10 @@
       "footprint": "SOT-23-6",
       "model": "USBLC6-2SC6",
       "maker": "ST",
-      "stock": 35030,
+      "stock": 40660,
       "min_buy": 5,
-      "unit_usd": 0.1585,
-      "line_usd": 0.1585
+      "unit_usd": 0.1681,
+      "line_usd": 0.1681
     },
     {
       "lcsc": "C5271084",
@@ -725,10 +728,10 @@
       "footprint": "LQFP-100_14x14mm_P0.5mm",
       "model": "STM32H743VIT6TR",
       "maker": "ST",
-      "stock": 484,
+      "stock": 566,
       "min_buy": 1,
-      "unit_usd": 12.212,
-      "line_usd": 12.212
+      "unit_usd": 12.72,
+      "line_usd": 12.72
     },
     {
       "lcsc": "C22459454",
@@ -740,10 +743,10 @@
       "footprint": "TDK_LGA-14_3x2.5mm_P0.5mm_ICM-45686",
       "model": "ICM-45686",
       "maker": "TDK InvenSense",
-      "stock": 661,
+      "stock": 4027,
       "min_buy": 1,
-      "unit_usd": 10.3136,
-      "line_usd": 10.3136
+      "unit_usd": 8.1874,
+      "line_usd": 8.1874
     },
     {
       "lcsc": "C194919",
@@ -755,10 +758,10 @@
       "footprint": "Bosch_LGA-16_4.5x3mm_P0.5mm_LayoutBorder7x1y_ClockwisePinNumbering",
       "model": "BMI088",
       "maker": "Bosch",
-      "stock": 1191,
+      "stock": 1609,
       "min_buy": 1,
-      "unit_usd": 6.3937,
-      "line_usd": 6.3937
+      "unit_usd": 5.8349,
+      "line_usd": 5.8349
     },
     {
       "lcsc": "C403948",
@@ -770,10 +773,10 @@
       "footprint": "Crystal_SMD_3225-4Pin_3.2x2.5mm",
       "model": "TAXM8M4RFDCET2T",
       "maker": "Yajingxin",
-      "stock": 49645,
+      "stock": 34065,
       "min_buy": 5,
-      "unit_usd": 0.1634,
-      "line_usd": 0.1634
+      "unit_usd": 0.1619,
+      "line_usd": 0.1619
     }
   ]
 }

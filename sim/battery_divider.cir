@@ -1,0 +1,9 @@
+* Battery voltage divider: R9, R10 and C19 on the board (power sheet)
+* Step from 0 to 26.7 V, a full 6S high-voltage pack
+V1 VBAT 0 DC 0 AC 1 PULSE(0 26.7 1m 1u 1u 20m 40m)
+R9 VBAT VBAT_SENSE 150k
+R10 VBAT_SENSE 0 10k
+C19 VBAT_SENSE 0 100n
+.tran 10u 10m 0 10u
+.ac dec 100 1 100k
+.end

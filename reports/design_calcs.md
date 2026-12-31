@@ -41,7 +41,7 @@ Switch conduction loss at 2 A (lower bound: switching and inductor losses are no
 | --- | --- | --- | --- |
 | 3.3 V processor rail | 0.340 A | 0.556 A | STM32H743 at 480 MHz, all peripherals on (typical, and maximum at 85 °C), plus allowances for the SD card and LEDs |
 | 3.3 V sensor rail | 6.6 mA | same | two IMUs and the barometer |
-| 5 V direct loads | 1.120 A | same | CAN transceiver maximum, one DroneCAN device (500 mA), GPS, telemetry and receiver allowances |
+| 5 V direct loads | 1.120 A | same | CAN transceiver maximum, one DroneCAN device (500 mA), GPS, telemetry and receiver allowances. The CAN port was dropped later and its share is kept as reserve (decision D37) |
 | **5 V total** | **1.47 A** | **1.68 A** | target 2.0 A; LT8641 rated 3.5 A |
 
 ### Why the processor rail uses a buck regulator (ambient 45 °C)
@@ -117,7 +117,7 @@ These are the numbers each simulation in `docs/SIMULATION_GUIDE.md` should repro
 | Attenuation at 1.5 MHz (switching frequency) | -59.5 dB |
 | DC drop at the sensors' 6.6 mA | 66 mV, so the LDO sees 4.99 V |
 
-Ideal parts: a real capacitor's ESL and the layout limit the attenuation at MHz frequencies, so the measured value on the board will be lower.
+Ideal parts: a real capacitor's ESL and the layout limit the attenuation at MHz frequencies, so expect less attenuation than this on a real board.
 
 **C. Motor output edge (DShot600)**
 

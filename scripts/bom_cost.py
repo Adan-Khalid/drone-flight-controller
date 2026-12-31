@@ -8,7 +8,7 @@ quote come from configs/costs.yaml, where each value names the page it was read 
 Writes reports/hardware/bom.csv (JLCPCB's BOM columns), reports/hardware/cost.md and cost.json.
 
 Usage:
-    uv run python scripts/bom_cost.py            # use cached LCSC data where present
+    uv run python scripts/bom_cost.py            # fetch prices, or use those fetched earlier
     uv run python scripts/bom_cost.py --refresh  # fetch every part again
 """
 
@@ -58,8 +58,13 @@ def smt_joints() -> int:
     if not PCB.exists():
         raise SystemExit("needs the placed board: run hardware/gen/build_board.py "
                          "with KiCad's Python")
-    text = PCB.read_text(encoding="utf-8")
-    return len(re.findall(r'\(pad "[^"]*" smd ', text))
+    placed = {p.ref for p in circuit.PARTS if p.lcsc}     # bare test and wire pads need no paste
+    joints = 0
+    for block in PCB.read_text(encoding="utf-8").split("\n\t(footprint ")[1:]:
+        ref = re.search(r'\(property "Reference" "([^"]+)"', block)
+        if ref and ref.group(1) in placed:
+            joints += len(re.findall(r'\(pad "[^"]*" smd ', block))
+    return joints
 
 
 def main() -> None:
@@ -146,6 +151,9 @@ def main() -> None:
         f"- Surface-mount solder joints per board: {joints}",
         f"- Parts cost per board: ${parts_per_board:.2f}",
         f"- Parts with no LCSC stock on the day: {', '.join(out_of_stock) or 'none'}",
+        "- JLCPCB assembles from its own stock, which has of these: " + ("; ".join(
+            f"{n['stock']:,} of {code} ({n['read']})" for code, n in
+            cfg.get("jlcpcb_stock", {}).items() if any(code in o for o in out_of_stock)) or "n/a"),
         "",
         "| Boards assembled | Shipping | Bare boards (5) | Assembly fees | Parts | Shipping cost "
         "| Total (USD) |",

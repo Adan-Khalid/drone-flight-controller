@@ -17,6 +17,7 @@ from collections import defaultdict
 from pathlib import Path
 
 import circuit
+from drawings import DRAWINGS
 from kicad_lib import pins, symbol_def
 from sexp import Sym, dump, find, find_all, fmt, q
 
@@ -35,13 +36,13 @@ ROOT_UUID = str(uuid.uuid5(uuid.NAMESPACE_URL, "dronefc/root"))
 
 GROUPS = {
     "power": [
-        ("Battery and ESC connector, reverse-battery protection",
-         ["J1", "Q1", "U1", "C1", "D1", "C2", "C3", "C4"]),
-        ("5 V regulator, 7 V to 26 V in (LT8641)",
-         ["U2", "R1", "C5", "C6", "C7", "L1", "R2", "R3", "C8", "C9"]),
-        ("5 V source select: regulator or USB (TPS2116)", ["U3", "R4", "R5", "C10", "C11"]),
-        ("3.3 V regulator (TLV62569)", ["U4", "C12", "L2", "R6", "R7", "C13", "C14", "C15"]),
-        ("Filtered 3.3 V for the sensors (TPS7A2033)", ["R8", "C16", "U5", "C17", "C18"]),
+        ("Battery input and reverse-battery protection",
+         ["J1", "TP7", "TP8", "C42", "Q1", "U1", "C1", "D1"]),
+        ("5 V regulator, 6 V to 26 V in (LT8641)",
+         ["C2", "C3", "C4", "U2", "R1", "C5", "C6", "C7", "L1", "R2", "R3", "C8", "C9"]),
+        ("5 V source select: regulator or USB (TPS2116)", ["R4", "R5", "U3", "C10", "C11"]),
+        ("3.3 V regulator (TLV62569)", ["C12", "U4", "L2", "R6", "C13", "R7", "C14", "C15"]),
+        ("Filtered 3.3 V for the sensors (TPS7A2033)", ["R8", "C16", "C17", "U5", "C18"]),
         ("Battery voltage and current sensing", ["R9", "R10", "C19", "R11", "C20"]),
         ("Power flags (tell ERC these nets are driven)", [f"#FLG{i:02d}" for i in range(1, 8)]),
     ],
@@ -205,15 +206,19 @@ def prop(name, value, x, y, angle=0, hide=False, effects=None):
 
 
 def symbol_instance(ref, lib_id, value, fp, x, y, rot, sheet_uuid, pin_numbers, extra=None,
-                    in_bom=True, on_board=True, dnp=False, show_value=True):
+                    in_bom=True, on_board=True, dnp=False, show_value=True, mirror=False, texts=None):
     fields = []
     for name, text, hide in (("Reference", ref, ref.startswith("#")),
                              ("Value", value, not show_value)):
+        if texts:   # centred, so turning or mirroring the part does not move the text
+            dx, dy = texts[:2] if name == "Reference" else texts[2:]
+            fields.append(prop(name, text, x + dx, y + dy, 90 if rot % 180 else 0, hide))
+            continue
         fx, fy, fa, eff = lib_field(lib_id, name)
         dx, dy = rotate(fx, fy, rot)
         fields.append(prop(name, text, x + dx, y + dy, 0 if rot else fa, hide, eff))
     lines = [
-        f'(symbol (lib_id {q(lib_id)}) (at {fmt(x)} {fmt(y)} {rot}) (unit 1) '
+        f'(symbol (lib_id {q(lib_id)}) (at {fmt(x)} {fmt(y)} {rot}) {"(mirror y) " if mirror else ""}(unit 1) '
         f'(exclude_from_sim no) (in_bom {"yes" if in_bom else "no"}) '
         f'(on_board {"yes" if on_board else "no"}) (dnp {"yes" if dnp else "no"}) '
         f'(uuid {q(uid("sym", ref))})',
@@ -303,6 +308,10 @@ def build():
             ext = [extents(by_ref[r], resolved[r][0], power_nets) for r in refs]
             boxes = [(e[2] - e[0], e[3] - e[1]) for e in ext]
             pos, (gw, gh) = pack(boxes, GROUP_MAX_W, 2.54)
+            if gtitle in DRAWINGS:
+                if set(DRAWINGS[gtitle]["parts"]) != set(refs):
+                    raise SystemExit(f"{gtitle}: drawings.py and GROUPS list different parts")
+                gw, gh = DRAWINGS[gtitle]["size"]
             gw = max(gw, text_w(gtitle, 2.032) + 2.54)
             group_layouts.append((gtitle, refs, ext, pos, gw + 2 * PAD, gh + 2 * PAD + TITLE_H))
         gpos, (_, total_h) = pack([(g[4], g[5]) for g in group_layouts],
@@ -316,6 +325,11 @@ def build():
         for (gtitle, refs, ext, pos, gw, gh), (gx, gy) in zip(group_layouts, gpos, strict=True):
             x0, y0 = MARGIN + gx, MARGIN + gy
             items.append(frame(x0, y0, x0 + gw, y0 + gh, gtitle, (sheet_key, gtitle)))
+            if gtitle in DRAWINGS:
+                items += place_drawing(DRAWINGS[gtitle], by_ref, resolved, snap(x0 + PAD),
+                                       snap(y0 + PAD + TITLE_H), gtitle, sheet_uuid, net_sheets,
+                                       power_nets, lib_ids, pwr)
+                continue
             for ref, e, (px, py) in zip(refs, ext, pos, strict=True):
                 part = by_ref[ref]
                 conn, nc = resolved[ref]
@@ -328,7 +342,7 @@ def build():
         body = "\n  ".join(items)
         text = (f'(kicad_sch (version 20260306) (generator "eeschema") (generator_version "10.0")\n'
                 f'  (uuid {q(sheet_uuid)})\n  (paper {q(PAPER[0])})\n'
-                f'  (title_block (title {q(title)}) (date "2026-11-16") (rev "1") '
+                f'  (title_block (title {q(title)}) (date "2026-12-31") (rev "A") '
                 f'(company "Drone flight controller"))\n'
                 f'  (lib_symbols\n    {lib_symbols}\n  )\n  {body}\n)\n')
         fname = f"{sheet_key}.kicad_sch"
@@ -340,7 +354,37 @@ def build():
     print("schematic written:", ", ".join(f for f, _, _ in sheet_files.values()))
 
 
-def place_part(part, conn, nc, ox, oy, sheet_uuid, net_sheets, power_nets, lib_ids, pwr):
+def clear_of_labels(run, d, part, ps, conn, nc, power_nets, oy) -> float:
+    """How far a power symbol on a left or right pin must move out to clear its neighbours' names."""
+    if not d[0]:
+        return 0.0
+    longest = 0
+    for p in ps:
+        net = conn.get(p.number)
+        if net is None or p.hidden or p.number in nc or net in power_nets or out_dir(p.angle) != d:
+            continue
+        if any(abs(oy - p.y - e[1]) <= 2.54 + 1e-6 for e in run):
+            longest = max(longest, len(net))
+    return 2.54 * math.ceil((longest * 1.1 + 1.0) / 2.54) if longest else 0.0
+
+
+def turned(dx, dy, rot, mirror):
+    dx, dy = rotate(dx, dy, rot)
+    return (-dx if mirror else dx), dy
+
+
+def text_places(part, where):
+    """Centres of the reference and value texts: right, left, or above and below the part."""
+    if where not in ("R", "L", "T"):
+        return where
+    if where == "T":
+        return 0, -2.8, 0, 2.8
+    side = 1 if where == "R" else -1
+    return (side * (2.032 + text_w(part.ref) / 2), -0.8, side * (2.032 + text_w(part.value) / 2), 1.3)
+
+
+def place_part(part, conn, nc, ox, oy, sheet_uuid, net_sheets, power_nets, lib_ids, pwr,
+               rot=0, mirror=False, where=None, wired=lambda x, y: False):
     items = []
     lib_ids.add(part.lib)
     ps = pins(part.lib)
@@ -351,19 +395,23 @@ def place_part(part, conn, nc, ox, oy, sheet_uuid, net_sheets, power_nets, lib_i
         extra["MPN"] = part.mpn
     is_flag = part.lib.startswith("power:")
     copper_only = part.ref.startswith(("TP", "JP"))   # pads and jumpers: nothing to buy
-    items.append(symbol_instance(part.ref, part.lib, part.value, part.fp, ox, oy, 0, sheet_uuid,
+    items.append(symbol_instance(part.ref, part.lib, part.value, part.fp, ox, oy, rot, sheet_uuid,
                                  [p.number for p in ps], extra, in_bom=not (is_flag or copper_only),
-                                 on_board=not is_flag, dnp=part.dnp, show_value=not is_flag))
+                                 on_board=not is_flag, dnp=part.dnp, show_value=not is_flag,
+                                 mirror=mirror, texts=text_places(part, where) if where else None))
     power_runs = defaultdict(list)
     for p in ps:
-        px, py = ox + p.x, oy - p.y
+        dx, dy = turned(p.x, -p.y, rot, mirror)
+        px, py = ox + dx, oy + dy
+        if wired(px, py):
+            continue
         if p.number in nc:
             items.append(no_connect(px, py, (part.ref, p.number)))
             continue
         if p.number not in conn or p.hidden:
             continue
         net = conn[p.number]
-        d = out_dir(p.angle)
+        d = tuple(turned(*out_dir(p.angle), rot, mirror))
         ex, ey = px + d[0] * STUB, py + d[1] * STUB
         items.append(wire(px, py, ex, ey, (part.ref, p.number)))
         if net in power_nets:
@@ -371,6 +419,13 @@ def place_part(part, conn, nc, ox, oy, sheet_uuid, net_sheets, power_nets, lib_i
             power_runs[(net, d, round(ex if d[0] else ey, 3))].append((ex, ey, p.number))
         else:
             glob = len(net_sheets[net]) > 1
+            above = next((conn.get(o.number) for o in ps if o.x == p.x and o.angle == p.angle
+                          and not o.hidden and abs(o.y - p.y - 2.54) < 1e-6), None)
+            if d[0] and not glob and above and above not in power_nets and len(net_sheets[above]) > 1:
+                # the box of the global label above would cover this name: move it past the box
+                reach = d[0] * 2.54 * math.ceil((len(above) * 1.1 + 3.0) / 2.54)
+                items.append(wire(ex, ey, ex + reach, ey, (part.ref, "past", p.number)))
+                ex += reach
             items.append(label(net, ex, ey, label_angle(d), glob, (part.ref, p.number)))
     for (net, d, _), ends in power_runs.items():
         ends.sort(key=lambda e: (e[1], e[0]) if d[0] else (e[0], e[1]))
@@ -390,12 +445,69 @@ def place_part(part, conn, nc, ox, oy, sheet_uuid, net_sheets, power_nets, lib_i
             if len(run) > 1:
                 items.append(f'(junction (at {fmt(ex)} {fmt(ey)}) (diameter 0) '
                              f'(color 0 0 0 0) (uuid {q(uid("junction", part.ref, num))}))')
+            reach = clear_of_labels(run, d, part, ps, conn, nc, power_nets, oy)
+            if reach:   # carry the symbol past the names of the pins above and below
+                items.append(wire(ex, ey, ex + d[0] * reach, ey, (part.ref, "reach", num)))
+                ex += d[0] * reach
             pwr[0] += 1
             lid = circuit.POWER_SYMBOLS[net]
             lib_ids.add(lid)
             items.append(symbol_instance(f"#PWR{pwr[0]:03d}", lid, net, "", ex, ey,
                                          power_rotation(net, d), sheet_uuid, ["1"],
                                          in_bom=False, on_board=False))
+    return items
+
+
+def on_segment(x, y, a, b) -> bool:
+    return (min(a[0], b[0]) - 1e-6 <= x <= max(a[0], b[0]) + 1e-6
+            and min(a[1], b[1]) - 1e-6 <= y <= max(a[1], b[1]) + 1e-6)
+
+
+def place_drawing(drawing, by_ref, resolved, x0, y0, title, sheet_uuid, net_sheets, power_nets,
+                  lib_ids, pwr):
+    """A block from drawings.py: parts at fixed places, joined with wires (all horizontal or vertical)."""
+    items = []
+    segments = [((x0 + a[0], y0 + a[1]), (x0 + b[0], y0 + b[1]))
+                for line in drawing["wires"] for a, b in zip(line, line[1:], strict=False)]
+    ends = defaultdict(int)       # how many wires and pins end at each point
+    for a, b in segments:
+        if a[0] != b[0] and a[1] != b[1]:
+            raise SystemExit(f"{title}: wire {a} to {b} is not straight")
+        items.append(wire(*a, *b, (title, *a, *b)))
+        for e in (a, b):
+            ends[(round(e[0], 3), round(e[1], 3))] += 1
+    for ref, (x, y, rot, mirror, where) in drawing["parts"].items():
+        part, (conn, nc) = by_ref[ref], resolved[ref]
+        for p in pins(part.lib):
+            dx, dy = turned(p.x, -p.y, rot, mirror)
+            at = (round(x0 + x + dx, 3), round(y0 + y + dy, 3))
+            if not p.hidden and any(on_segment(*at, a, b) for a, b in segments):
+                ends[at] += 1
+        for p in pins(part.lib):      # the short stub of a free pin must not end on a drawn wire
+            dx, dy = turned(p.x, -p.y, rot, mirror)
+            ux, uy = turned(*out_dir(p.angle), rot, mirror)
+            at, tip = (x0 + x + dx, y0 + y + dy), (x0 + x + dx + ux * STUB, y0 + y + dy + uy * STUB)
+            free = p.number in conn and not p.hidden and not any(on_segment(*at, *g) for g in segments)
+            if free and any(on_segment(*tip, *g) for g in segments):
+                raise SystemExit(f"{title}: the stub of {ref} pin {p.number} ends on a wire")
+        items += place_part(part, conn, nc, x0 + x, y0 + y, sheet_uuid, net_sheets, power_nets,
+                            lib_ids, pwr, rot, mirror, where,
+                            lambda px, py: any(on_segment(px, py, a, b) for a, b in segments))
+    for (x, y), n in ends.items():
+        passing = sum(on_segment(x, y, a, b) and (x, y) not in (
+            (round(a[0], 3), round(a[1], 3)), (round(b[0], 3), round(b[1], 3))) for a, b in segments)
+        if n + 2 * passing >= 3:
+            items.append(f'(junction (at {fmt(x)} {fmt(y)}) (diameter 0) (color 0 0 0 0) '
+                         f'(uuid {q(uid("junction", title, x, y))}))')
+    for net, x, y, angle in drawing["labels"]:
+        items.append(label(net, x0 + x, y0 + y, angle, len(net_sheets[net]) > 1, (title, net)))
+    for net, x, y, d in drawing["power"]:
+        pwr[0] += 1
+        lid = circuit.POWER_SYMBOLS[net]
+        lib_ids.add(lid)
+        items.append(symbol_instance(f"#PWR{pwr[0]:03d}", lid, net, "", x0 + x, y0 + y,
+                                     power_rotation(net, d), sheet_uuid, ["1"], in_bom=False,
+                                     on_board=False))
     return items
 
 
@@ -415,7 +527,7 @@ def write_root(sheet_files):
             f'  )')
     root = (f'(kicad_sch (version 20260306) (generator "eeschema") (generator_version "10.0")\n'
             f'  (uuid {q(ROOT_UUID)})\n  (paper "A4")\n'
-            f'  (title_block (title "Drone flight controller") (date "2026-11-16") (rev "1") '
+            f'  (title_block (title "Drone flight controller") (date "2026-12-31") (rev "A") '
             f'(company "STM32H743, ArduPilot"))\n  (lib_symbols)\n  ' + "\n  ".join(blocks) +
             '\n  (sheet_instances (path "/" (page "1")))\n)\n')
     (OUT / f"{PROJECT}.kicad_sch").write_text(root, encoding="utf-8")

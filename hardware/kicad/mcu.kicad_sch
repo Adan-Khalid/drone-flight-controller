@@ -1,7 +1,7 @@
 (kicad_sch (version 20260306) (generator "eeschema") (generator_version "10.0")
   (uuid "aaaad96c-afb8-57bb-9c70-6d0632bfce22")
   (paper "A3")
-  (title_block (title "Processor") (date "2026-11-16") (rev "1") (company "Drone flight controller"))
+  (title_block (title "Processor") (date "2026-12-31") (rev "A") (company "Drone flight controller"))
   (lib_symbols
     (symbol "Connector:TestPoint"
       (pin_numbers
@@ -4142,7 +4142,8 @@
   (wire (pts (xy 86.36 81.28) (xy 88.9 81.28)) (stroke (width 0) (type default)) (uuid "2beabfde-ec83-566c-9432-49d425ddc1e9"))
   (global_label "USB_DP" (shape passive) (at 88.9 81.28 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "0823c1b6-da2d-524d-ab21-8724351832cf"))
   (wire (pts (xy 86.36 83.82) (xy 88.9 83.82)) (stroke (width 0) (type default)) (uuid "0ac5dd24-a64f-5c81-8dfd-fab8fb4cef5d"))
-  (label "SWDIO" (at 88.9 83.82 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "523bf99f-d452-55f9-8af6-a5b8c272264c"))
+  (wire (pts (xy 88.9 83.82) (xy 99.06 83.82)) (stroke (width 0) (type default)) (uuid "e9740660-e260-51de-8402-03d6000c17a6"))
+  (label "SWDIO" (at 99.06 83.82 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "523bf99f-d452-55f9-8af6-a5b8c272264c"))
   (wire (pts (xy 40.64 162.56) (xy 38.1 162.56)) (stroke (width 0) (type default)) (uuid "9eaa936c-2f7b-5897-b9b3-e413aa8868fc"))
   (label "VCAP2" (at 38.1 162.56 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "0153fb2c-3b13-51ca-a135-79ece3f41f20"))
   (wire (pts (xy 66.04 40.64) (xy 66.04 38.1)) (stroke (width 0) (type default)) (uuid "a9b4e1df-49cc-5de8-8016-c1c1bdbe3c6e"))
@@ -4194,8 +4195,8 @@
   (junction (at 66.04 38.1) (diameter 0) (color 0 0 0 0) (uuid "bbf3e249-0372-53d8-ba55-93bba18b421f"))
   (junction (at 68.58 38.1) (diameter 0) (color 0 0 0 0) (uuid "9e8c7e1e-ade5-5285-9e36-71036319d34d"))
   (junction (at 55.88 38.1) (diameter 0) (color 0 0 0 0) (uuid "3a965f70-2b35-5c2a-92f4-957773b0e9d3"))
-  (symbol (lib_id "power:+3V3") (at 55.88 38.1 0) (unit 1) (exclude_from_sim no) (in_bom no) (on_board no) (dnp no) (uuid "c250f360-5124-5ab6-b40a-286ef4aa74c3")
-  (property "Reference" "#PWR041" (at 55.88 41.91 0) (hide yes) (effects
+  (symbol (lib_id "power:+3V3") (at 55.88 38.1 0) (unit 1) (exclude_from_sim no) (in_bom no) (on_board no) (dnp no) (uuid "d1ad37ed-a792-55da-aea6-db7abfffa611")
+  (property "Reference" "#PWR038" (at 55.88 41.91 0) (hide yes) (effects
   (font
     (size 1.27 1.27)
   )
@@ -4207,13 +4208,13 @@
 ))
   (property "Footprint" "" (at 55.88 38.1 0) (hide yes) (effects (font (size 1.27 1.27))))
   (property "Datasheet" "" (at 55.88 38.1 0) (hide yes) (effects (font (size 1.27 1.27))))
-  (pin "1" (uuid "7a5f70f0-b159-5994-b72a-dc207a23d70c"))
-  (instances (project "dronefc" (path "/65114fa8-8777-518a-8f70-7e503e250b44/aaaad96c-afb8-57bb-9c70-6d0632bfce22" (reference "#PWR041") (unit 1))))
+  (pin "1" (uuid "b942a76f-98e7-5663-aba4-d28535178d91"))
+  (instances (project "dronefc" (path "/65114fa8-8777-518a-8f70-7e503e250b44/aaaad96c-afb8-57bb-9c70-6d0632bfce22" (reference "#PWR038") (unit 1))))
   )
   (wire (pts (xy 63.5 187.96) (xy 66.04 187.96)) (stroke (width 0) (type default)) (uuid "bb9bd1ad-8605-5c03-9ca0-dacf90294850"))
   (junction (at 63.5 187.96) (diameter 0) (color 0 0 0 0) (uuid "c979d2e3-e598-5fb7-b398-fde5c1d33810"))
-  (symbol (lib_id "power:GND") (at 63.5 187.96 0) (unit 1) (exclude_from_sim no) (in_bom no) (on_board no) (dnp no) (uuid "3a0b3089-9d58-5e9e-a8e2-2f4d4f224b53")
-  (property "Reference" "#PWR042" (at 63.5 194.31 0) (hide yes) (effects
+  (symbol (lib_id "power:GND") (at 63.5 187.96 0) (unit 1) (exclude_from_sim no) (in_bom no) (on_board no) (dnp no) (uuid "356c3780-1ac2-5ac0-ab92-5674a6efb999")
+  (property "Reference" "#PWR039" (at 63.5 194.31 0) (hide yes) (effects
   (font
     (size 1.27 1.27)
   )
@@ -4225,11 +4226,11 @@
 ))
   (property "Footprint" "" (at 63.5 187.96 0) (hide yes) (effects (font (size 1.27 1.27))))
   (property "Datasheet" "" (at 63.5 187.96 0) (hide yes) (effects (font (size 1.27 1.27))))
-  (pin "1" (uuid "5a7f15d3-ebda-55df-932b-90bf016106bf"))
-  (instances (project "dronefc" (path "/65114fa8-8777-518a-8f70-7e503e250b44/aaaad96c-afb8-57bb-9c70-6d0632bfce22" (reference "#PWR042") (unit 1))))
+  (pin "1" (uuid "60193ed6-22d1-529a-8ab1-559bc3154504"))
+  (instances (project "dronefc" (path "/65114fa8-8777-518a-8f70-7e503e250b44/aaaad96c-afb8-57bb-9c70-6d0632bfce22" (reference "#PWR039") (unit 1))))
   )
-  (symbol (lib_id "power:+3V3") (at 38.1 60.96 90) (unit 1) (exclude_from_sim no) (in_bom no) (on_board no) (dnp no) (uuid "d8a875e8-0bb7-5626-9d7d-10df3ba2b52f")
-  (property "Reference" "#PWR043" (at 41.91 60.96 0) (hide yes) (effects
+  (symbol (lib_id "power:+3V3") (at 38.1 60.96 90) (unit 1) (exclude_from_sim no) (in_bom no) (on_board no) (dnp no) (uuid "5a82148c-6be5-5c40-9fc8-edadab2e197b")
+  (property "Reference" "#PWR040" (at 41.91 60.96 0) (hide yes) (effects
   (font
     (size 1.27 1.27)
   )
@@ -4241,8 +4242,8 @@
 ))
   (property "Footprint" "" (at 38.1 60.96 0) (hide yes) (effects (font (size 1.27 1.27))))
   (property "Datasheet" "" (at 38.1 60.96 0) (hide yes) (effects (font (size 1.27 1.27))))
-  (pin "1" (uuid "1187edb1-bab5-52eb-a995-ee88ae099b09"))
-  (instances (project "dronefc" (path "/65114fa8-8777-518a-8f70-7e503e250b44/aaaad96c-afb8-57bb-9c70-6d0632bfce22" (reference "#PWR043") (unit 1))))
+  (pin "1" (uuid "cfe1931a-75ec-564f-80c0-bfbcc3bd73d4"))
+  (instances (project "dronefc" (path "/65114fa8-8777-518a-8f70-7e503e250b44/aaaad96c-afb8-57bb-9c70-6d0632bfce22" (reference "#PWR040") (unit 1))))
   )
   (rectangle (start 120.189 20.32) (end 249.6655 62.5075) (stroke (width 0.1524) (type dash) (color 72 72 72 1)) (fill (type none)) (uuid "a30eb795-5a00-5c2f-b2ba-c194cc64acfc"))
   (text "Supply decoupling and core regulator capacitors" (exclude_from_sim no) (at 121.459 24.765 0) (effects (font (size 2.032 2.032) (thickness 0.254) (bold yes)) (justify left bottom)) (uuid "c6eed4ba-99dc-576d-8694-8b28803b6df2"))
@@ -4268,8 +4269,8 @@
   )
   (wire (pts (xy 127 40.64) (xy 127 38.1)) (stroke (width 0) (type default)) (uuid "46507f9a-95bb-533f-928c-8249f48e169a"))
   (wire (pts (xy 127 45.72) (xy 127 48.26)) (stroke (width 0) (type default)) (uuid "f234b687-e065-54a9-93c6-df731468cd14"))
-  (symbol (lib_id "power:+3V3") (at 127 38.1 0) (unit 1) (exclude_from_sim no) (in_bom no) (on_board no) (dnp no) (uuid "ee54ddfd-9ac9-53a5-a619-91c74d9ece3b")
-  (property "Reference" "#PWR044" (at 127 41.91 0) (hide yes) (effects
+  (symbol (lib_id "power:+3V3") (at 127 38.1 0) (unit 1) (exclude_from_sim no) (in_bom no) (on_board no) (dnp no) (uuid "c250f360-5124-5ab6-b40a-286ef4aa74c3")
+  (property "Reference" "#PWR041" (at 127 41.91 0) (hide yes) (effects
   (font
     (size 1.27 1.27)
   )
@@ -4281,11 +4282,11 @@
 ))
   (property "Footprint" "" (at 127 38.1 0) (hide yes) (effects (font (size 1.27 1.27))))
   (property "Datasheet" "" (at 127 38.1 0) (hide yes) (effects (font (size 1.27 1.27))))
-  (pin "1" (uuid "dca45730-6efa-56ed-a52c-daa68cf0742a"))
-  (instances (project "dronefc" (path "/65114fa8-8777-518a-8f70-7e503e250b44/aaaad96c-afb8-57bb-9c70-6d0632bfce22" (reference "#PWR044") (unit 1))))
+  (pin "1" (uuid "7a5f70f0-b159-5994-b72a-dc207a23d70c"))
+  (instances (project "dronefc" (path "/65114fa8-8777-518a-8f70-7e503e250b44/aaaad96c-afb8-57bb-9c70-6d0632bfce22" (reference "#PWR041") (unit 1))))
   )
-  (symbol (lib_id "power:GND") (at 127 48.26 0) (unit 1) (exclude_from_sim no) (in_bom no) (on_board no) (dnp no) (uuid "fe12d3f7-14cd-5a18-aacb-350f37c90330")
-  (property "Reference" "#PWR045" (at 127 54.61 0) (hide yes) (effects
+  (symbol (lib_id "power:GND") (at 127 48.26 0) (unit 1) (exclude_from_sim no) (in_bom no) (on_board no) (dnp no) (uuid "3a0b3089-9d58-5e9e-a8e2-2f4d4f224b53")
+  (property "Reference" "#PWR042" (at 127 54.61 0) (hide yes) (effects
   (font
     (size 1.27 1.27)
   )
@@ -4297,8 +4298,8 @@
 ))
   (property "Footprint" "" (at 127 48.26 0) (hide yes) (effects (font (size 1.27 1.27))))
   (property "Datasheet" "" (at 127 48.26 0) (hide yes) (effects (font (size 1.27 1.27))))
-  (pin "1" (uuid "c1e07aed-5acf-5327-ad17-57a5476cc301"))
-  (instances (project "dronefc" (path "/65114fa8-8777-518a-8f70-7e503e250b44/aaaad96c-afb8-57bb-9c70-6d0632bfce22" (reference "#PWR045") (unit 1))))
+  (pin "1" (uuid "5a7f15d3-ebda-55df-932b-90bf016106bf"))
+  (instances (project "dronefc" (path "/65114fa8-8777-518a-8f70-7e503e250b44/aaaad96c-afb8-57bb-9c70-6d0632bfce22" (reference "#PWR042") (unit 1))))
   )
   (symbol (lib_id "Device:C_Small") (at 139.7 43.18 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "e5f082b8-93ec-509c-b7ff-fac6d3ff229b")
   (property "Reference" "C22" (at 141.732 42.545 0) (effects
@@ -4322,8 +4323,8 @@
   )
   (wire (pts (xy 139.7 40.64) (xy 139.7 38.1)) (stroke (width 0) (type default)) (uuid "834633b9-3c3b-5dfc-8a23-1aadc5317f16"))
   (wire (pts (xy 139.7 45.72) (xy 139.7 48.26)) (stroke (width 0) (type default)) (uuid "f2d8cfa9-3d9c-5d3b-aeaf-9cdd7eb97d84"))
-  (symbol (lib_id "power:+3V3") (at 139.7 38.1 0) (unit 1) (exclude_from_sim no) (in_bom no) (on_board no) (dnp no) (uuid "cf4c8f03-9277-5c2b-b8b2-283426983b8c")
-  (property "Reference" "#PWR046" (at 139.7 41.91 0) (hide yes) (effects
+  (symbol (lib_id "power:+3V3") (at 139.7 38.1 0) (unit 1) (exclude_from_sim no) (in_bom no) (on_board no) (dnp no) (uuid "d8a875e8-0bb7-5626-9d7d-10df3ba2b52f")
+  (property "Reference" "#PWR043" (at 139.7 41.91 0) (hide yes) (effects
   (font
     (size 1.27 1.27)
   )
@@ -4335,11 +4336,11 @@
 ))
   (property "Footprint" "" (at 139.7 38.1 0) (hide yes) (effects (font (size 1.27 1.27))))
   (property "Datasheet" "" (at 139.7 38.1 0) (hide yes) (effects (font (size 1.27 1.27))))
-  (pin "1" (uuid "cc1bd3e1-834c-5f5a-8e36-411619b026a0"))
-  (instances (project "dronefc" (path "/65114fa8-8777-518a-8f70-7e503e250b44/aaaad96c-afb8-57bb-9c70-6d0632bfce22" (reference "#PWR046") (unit 1))))
+  (pin "1" (uuid "1187edb1-bab5-52eb-a995-ee88ae099b09"))
+  (instances (project "dronefc" (path "/65114fa8-8777-518a-8f70-7e503e250b44/aaaad96c-afb8-57bb-9c70-6d0632bfce22" (reference "#PWR043") (unit 1))))
   )
-  (symbol (lib_id "power:GND") (at 139.7 48.26 0) (unit 1) (exclude_from_sim no) (in_bom no) (on_board no) (dnp no) (uuid "624d4e0d-112c-534b-a5e4-1229f9e65fb1")
-  (property "Reference" "#PWR047" (at 139.7 54.61 0) (hide yes) (effects
+  (symbol (lib_id "power:GND") (at 139.7 48.26 0) (unit 1) (exclude_from_sim no) (in_bom no) (on_board no) (dnp no) (uuid "ee54ddfd-9ac9-53a5-a619-91c74d9ece3b")
+  (property "Reference" "#PWR044" (at 139.7 54.61 0) (hide yes) (effects
   (font
     (size 1.27 1.27)
   )
@@ -4351,8 +4352,8 @@
 ))
   (property "Footprint" "" (at 139.7 48.26 0) (hide yes) (effects (font (size 1.27 1.27))))
   (property "Datasheet" "" (at 139.7 48.26 0) (hide yes) (effects (font (size 1.27 1.27))))
-  (pin "1" (uuid "959ba30f-3923-5bd8-aefd-abefd8f83e9e"))
-  (instances (project "dronefc" (path "/65114fa8-8777-518a-8f70-7e503e250b44/aaaad96c-afb8-57bb-9c70-6d0632bfce22" (reference "#PWR047") (unit 1))))
+  (pin "1" (uuid "dca45730-6efa-56ed-a52c-daa68cf0742a"))
+  (instances (project "dronefc" (path "/65114fa8-8777-518a-8f70-7e503e250b44/aaaad96c-afb8-57bb-9c70-6d0632bfce22" (reference "#PWR044") (unit 1))))
   )
   (symbol (lib_id "Device:C_Small") (at 152.4 43.18 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "a2d52726-3889-5e67-93ee-5b269727397d")
   (property "Reference" "C23" (at 154.432 42.545 0) (effects
@@ -4376,8 +4377,8 @@
   )
   (wire (pts (xy 152.4 40.64) (xy 152.4 38.1)) (stroke (width 0) (type default)) (uuid "56d9d00e-569f-5539-965e-e2350c39a2b8"))
   (wire (pts (xy 152.4 45.72) (xy 152.4 48.26)) (stroke (width 0) (type default)) (uuid "e02633b7-8215-5916-a948-7caeda95698f"))
-  (symbol (lib_id "power:+3V3") (at 152.4 38.1 0) (unit 1) (exclude_from_sim no) (in_bom no) (on_board no) (dnp no) (uuid "d44fb68f-5d05-5545-a57c-bfd89a22d6e9")
-  (property "Reference" "#PWR048" (at 152.4 41.91 0) (hide yes) (effects
+  (symbol (lib_id "power:+3V3") (at 152.4 38.1 0) (unit 1) (exclude_from_sim no) (in_bom no) (on_board no) (dnp no) (uuid "fe12d3f7-14cd-5a18-aacb-350f37c90330")
+  (property "Reference" "#PWR045" (at 152.4 41.91 0) (hide yes) (effects
   (font
     (size 1.27 1.27)
   )
@@ -4389,11 +4390,11 @@
 ))
   (property "Footprint" "" (at 152.4 38.1 0) (hide yes) (effects (font (size 1.27 1.27))))
   (property "Datasheet" "" (at 152.4 38.1 0) (hide yes) (effects (font (size 1.27 1.27))))
-  (pin "1" (uuid "3bc23684-e56a-5cca-a497-7da876e96a4c"))
-  (instances (project "dronefc" (path "/65114fa8-8777-518a-8f70-7e503e250b44/aaaad96c-afb8-57bb-9c70-6d0632bfce22" (reference "#PWR048") (unit 1))))
+  (pin "1" (uuid "c1e07aed-5acf-5327-ad17-57a5476cc301"))
+  (instances (project "dronefc" (path "/65114fa8-8777-518a-8f70-7e503e250b44/aaaad96c-afb8-57bb-9c70-6d0632bfce22" (reference "#PWR045") (unit 1))))
   )
-  (symbol (lib_id "power:GND") (at 152.4 48.26 0) (unit 1) (exclude_from_sim no) (in_bom no) (on_board no) (dnp no) (uuid "c2a825e8-cb76-59fe-aba7-b638bea37fba")
-  (property "Reference" "#PWR049" (at 152.4 54.61 0) (hide yes) (effects
+  (symbol (lib_id "power:GND") (at 152.4 48.26 0) (unit 1) (exclude_from_sim no) (in_bom no) (on_board no) (dnp no) (uuid "cf4c8f03-9277-5c2b-b8b2-283426983b8c")
+  (property "Reference" "#PWR046" (at 152.4 54.61 0) (hide yes) (effects
   (font
     (size 1.27 1.27)
   )
@@ -4405,8 +4406,8 @@
 ))
   (property "Footprint" "" (at 152.4 48.26 0) (hide yes) (effects (font (size 1.27 1.27))))
   (property "Datasheet" "" (at 152.4 48.26 0) (hide yes) (effects (font (size 1.27 1.27))))
-  (pin "1" (uuid "2c3fdb98-6046-5bd5-a777-c81359214bf8"))
-  (instances (project "dronefc" (path "/65114fa8-8777-518a-8f70-7e503e250b44/aaaad96c-afb8-57bb-9c70-6d0632bfce22" (reference "#PWR049") (unit 1))))
+  (pin "1" (uuid "cc1bd3e1-834c-5f5a-8e36-411619b026a0"))
+  (instances (project "dronefc" (path "/65114fa8-8777-518a-8f70-7e503e250b44/aaaad96c-afb8-57bb-9c70-6d0632bfce22" (reference "#PWR046") (unit 1))))
   )
   (symbol (lib_id "Device:C_Small") (at 165.1 43.18 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "448de5dc-06fa-5e2d-85a9-54f009e855d1")
   (property "Reference" "C24" (at 167.132 42.545 0) (effects
@@ -4430,8 +4431,8 @@
   )
   (wire (pts (xy 165.1 40.64) (xy 165.1 38.1)) (stroke (width 0) (type default)) (uuid "b63f3c86-b9fa-504f-b9a9-cb91e5006c66"))
   (wire (pts (xy 165.1 45.72) (xy 165.1 48.26)) (stroke (width 0) (type default)) (uuid "164633c2-18b8-5458-a067-d28f9d1a703b"))
-  (symbol (lib_id "power:+3V3") (at 165.1 38.1 0) (unit 1) (exclude_from_sim no) (in_bom no) (on_board no) (dnp no) (uuid "9fc4173f-4da5-543f-bf1f-ce0822c68e99")
-  (property "Reference" "#PWR050" (at 165.1 41.91 0) (hide yes) (effects
+  (symbol (lib_id "power:+3V3") (at 165.1 38.1 0) (unit 1) (exclude_from_sim no) (in_bom no) (on_board no) (dnp no) (uuid "624d4e0d-112c-534b-a5e4-1229f9e65fb1")
+  (property "Reference" "#PWR047" (at 165.1 41.91 0) (hide yes) (effects
   (font
     (size 1.27 1.27)
   )
@@ -4443,11 +4444,11 @@
 ))
   (property "Footprint" "" (at 165.1 38.1 0) (hide yes) (effects (font (size 1.27 1.27))))
   (property "Datasheet" "" (at 165.1 38.1 0) (hide yes) (effects (font (size 1.27 1.27))))
-  (pin "1" (uuid "e60d8e55-d7a9-5c7d-8cbe-172144a017bf"))
-  (instances (project "dronefc" (path "/65114fa8-8777-518a-8f70-7e503e250b44/aaaad96c-afb8-57bb-9c70-6d0632bfce22" (reference "#PWR050") (unit 1))))
+  (pin "1" (uuid "959ba30f-3923-5bd8-aefd-abefd8f83e9e"))
+  (instances (project "dronefc" (path "/65114fa8-8777-518a-8f70-7e503e250b44/aaaad96c-afb8-57bb-9c70-6d0632bfce22" (reference "#PWR047") (unit 1))))
   )
-  (symbol (lib_id "power:GND") (at 165.1 48.26 0) (unit 1) (exclude_from_sim no) (in_bom no) (on_board no) (dnp no) (uuid "1b82ae08-e513-5c15-9e57-c7597de34805")
-  (property "Reference" "#PWR051" (at 165.1 54.61 0) (hide yes) (effects
+  (symbol (lib_id "power:GND") (at 165.1 48.26 0) (unit 1) (exclude_from_sim no) (in_bom no) (on_board no) (dnp no) (uuid "d44fb68f-5d05-5545-a57c-bfd89a22d6e9")
+  (property "Reference" "#PWR048" (at 165.1 54.61 0) (hide yes) (effects
   (font
     (size 1.27 1.27)
   )
@@ -4459,8 +4460,8 @@
 ))
   (property "Footprint" "" (at 165.1 48.26 0) (hide yes) (effects (font (size 1.27 1.27))))
   (property "Datasheet" "" (at 165.1 48.26 0) (hide yes) (effects (font (size 1.27 1.27))))
-  (pin "1" (uuid "958b8467-680d-52ea-b4e3-5459cf5bfde7"))
-  (instances (project "dronefc" (path "/65114fa8-8777-518a-8f70-7e503e250b44/aaaad96c-afb8-57bb-9c70-6d0632bfce22" (reference "#PWR051") (unit 1))))
+  (pin "1" (uuid "3bc23684-e56a-5cca-a497-7da876e96a4c"))
+  (instances (project "dronefc" (path "/65114fa8-8777-518a-8f70-7e503e250b44/aaaad96c-afb8-57bb-9c70-6d0632bfce22" (reference "#PWR048") (unit 1))))
   )
   (symbol (lib_id "Device:C_Small") (at 177.8 43.18 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "6d8d4360-368d-5e1b-8981-26fd3954461b")
   (property "Reference" "C25" (at 179.832 42.545 0) (effects
@@ -4484,8 +4485,8 @@
   )
   (wire (pts (xy 177.8 40.64) (xy 177.8 38.1)) (stroke (width 0) (type default)) (uuid "241cd3cb-29d8-5aee-97b4-dd9c4bd32785"))
   (wire (pts (xy 177.8 45.72) (xy 177.8 48.26)) (stroke (width 0) (type default)) (uuid "be9f9291-6065-5d5a-bf33-6670e13f7d6a"))
-  (symbol (lib_id "power:+3V3") (at 177.8 38.1 0) (unit 1) (exclude_from_sim no) (in_bom no) (on_board no) (dnp no) (uuid "eaddc2ee-fac6-5175-bb68-4d4e37bcf95b")
-  (property "Reference" "#PWR052" (at 177.8 41.91 0) (hide yes) (effects
+  (symbol (lib_id "power:+3V3") (at 177.8 38.1 0) (unit 1) (exclude_from_sim no) (in_bom no) (on_board no) (dnp no) (uuid "c2a825e8-cb76-59fe-aba7-b638bea37fba")
+  (property "Reference" "#PWR049" (at 177.8 41.91 0) (hide yes) (effects
   (font
     (size 1.27 1.27)
   )
@@ -4497,11 +4498,11 @@
 ))
   (property "Footprint" "" (at 177.8 38.1 0) (hide yes) (effects (font (size 1.27 1.27))))
   (property "Datasheet" "" (at 177.8 38.1 0) (hide yes) (effects (font (size 1.27 1.27))))
-  (pin "1" (uuid "4223cecf-51d4-5738-ac6a-e39f569dabff"))
-  (instances (project "dronefc" (path "/65114fa8-8777-518a-8f70-7e503e250b44/aaaad96c-afb8-57bb-9c70-6d0632bfce22" (reference "#PWR052") (unit 1))))
+  (pin "1" (uuid "2c3fdb98-6046-5bd5-a777-c81359214bf8"))
+  (instances (project "dronefc" (path "/65114fa8-8777-518a-8f70-7e503e250b44/aaaad96c-afb8-57bb-9c70-6d0632bfce22" (reference "#PWR049") (unit 1))))
   )
-  (symbol (lib_id "power:GND") (at 177.8 48.26 0) (unit 1) (exclude_from_sim no) (in_bom no) (on_board no) (dnp no) (uuid "c8b8e775-32fa-57ea-8527-46ade13a84ee")
-  (property "Reference" "#PWR053" (at 177.8 54.61 0) (hide yes) (effects
+  (symbol (lib_id "power:GND") (at 177.8 48.26 0) (unit 1) (exclude_from_sim no) (in_bom no) (on_board no) (dnp no) (uuid "9fc4173f-4da5-543f-bf1f-ce0822c68e99")
+  (property "Reference" "#PWR050" (at 177.8 54.61 0) (hide yes) (effects
   (font
     (size 1.27 1.27)
   )
@@ -4513,8 +4514,8 @@
 ))
   (property "Footprint" "" (at 177.8 48.26 0) (hide yes) (effects (font (size 1.27 1.27))))
   (property "Datasheet" "" (at 177.8 48.26 0) (hide yes) (effects (font (size 1.27 1.27))))
-  (pin "1" (uuid "d8345a86-fd1a-529a-b484-a9d59659a861"))
-  (instances (project "dronefc" (path "/65114fa8-8777-518a-8f70-7e503e250b44/aaaad96c-afb8-57bb-9c70-6d0632bfce22" (reference "#PWR053") (unit 1))))
+  (pin "1" (uuid "e60d8e55-d7a9-5c7d-8cbe-172144a017bf"))
+  (instances (project "dronefc" (path "/65114fa8-8777-518a-8f70-7e503e250b44/aaaad96c-afb8-57bb-9c70-6d0632bfce22" (reference "#PWR050") (unit 1))))
   )
   (symbol (lib_id "Device:C_Small") (at 187.96 43.18 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "bff853ca-659e-5dfb-980f-a847da36e52f")
   (property "Reference" "C26" (at 189.992 42.545 0) (effects
@@ -4538,8 +4539,8 @@
   )
   (wire (pts (xy 187.96 40.64) (xy 187.96 38.1)) (stroke (width 0) (type default)) (uuid "460831f5-af87-52b2-a5b7-ac7982dcc511"))
   (wire (pts (xy 187.96 45.72) (xy 187.96 48.26)) (stroke (width 0) (type default)) (uuid "903983e1-348f-5d31-bc1c-878453f5edcd"))
-  (symbol (lib_id "power:+3V3") (at 187.96 38.1 0) (unit 1) (exclude_from_sim no) (in_bom no) (on_board no) (dnp no) (uuid "52313781-9099-5755-8f58-72ecd9499341")
-  (property "Reference" "#PWR054" (at 187.96 41.91 0) (hide yes) (effects
+  (symbol (lib_id "power:+3V3") (at 187.96 38.1 0) (unit 1) (exclude_from_sim no) (in_bom no) (on_board no) (dnp no) (uuid "1b82ae08-e513-5c15-9e57-c7597de34805")
+  (property "Reference" "#PWR051" (at 187.96 41.91 0) (hide yes) (effects
   (font
     (size 1.27 1.27)
   )
@@ -4551,11 +4552,11 @@
 ))
   (property "Footprint" "" (at 187.96 38.1 0) (hide yes) (effects (font (size 1.27 1.27))))
   (property "Datasheet" "" (at 187.96 38.1 0) (hide yes) (effects (font (size 1.27 1.27))))
-  (pin "1" (uuid "5947e573-33ef-5dbf-b533-dbe45e2be720"))
-  (instances (project "dronefc" (path "/65114fa8-8777-518a-8f70-7e503e250b44/aaaad96c-afb8-57bb-9c70-6d0632bfce22" (reference "#PWR054") (unit 1))))
+  (pin "1" (uuid "958b8467-680d-52ea-b4e3-5459cf5bfde7"))
+  (instances (project "dronefc" (path "/65114fa8-8777-518a-8f70-7e503e250b44/aaaad96c-afb8-57bb-9c70-6d0632bfce22" (reference "#PWR051") (unit 1))))
   )
-  (symbol (lib_id "power:GND") (at 187.96 48.26 0) (unit 1) (exclude_from_sim no) (in_bom no) (on_board no) (dnp no) (uuid "0922d352-1750-5e26-97b4-56a5b7151651")
-  (property "Reference" "#PWR055" (at 187.96 54.61 0) (hide yes) (effects
+  (symbol (lib_id "power:GND") (at 187.96 48.26 0) (unit 1) (exclude_from_sim no) (in_bom no) (on_board no) (dnp no) (uuid "eaddc2ee-fac6-5175-bb68-4d4e37bcf95b")
+  (property "Reference" "#PWR052" (at 187.96 54.61 0) (hide yes) (effects
   (font
     (size 1.27 1.27)
   )
@@ -4567,8 +4568,8 @@
 ))
   (property "Footprint" "" (at 187.96 48.26 0) (hide yes) (effects (font (size 1.27 1.27))))
   (property "Datasheet" "" (at 187.96 48.26 0) (hide yes) (effects (font (size 1.27 1.27))))
-  (pin "1" (uuid "7cf63bd5-1255-50af-88c0-0b2335a0fada"))
-  (instances (project "dronefc" (path "/65114fa8-8777-518a-8f70-7e503e250b44/aaaad96c-afb8-57bb-9c70-6d0632bfce22" (reference "#PWR055") (unit 1))))
+  (pin "1" (uuid "4223cecf-51d4-5738-ac6a-e39f569dabff"))
+  (instances (project "dronefc" (path "/65114fa8-8777-518a-8f70-7e503e250b44/aaaad96c-afb8-57bb-9c70-6d0632bfce22" (reference "#PWR052") (unit 1))))
   )
   (symbol (lib_id "Device:C_Small") (at 200.66 43.18 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "75335f52-1ce0-5f64-bb6d-3781eb58b9f1")
   (property "Reference" "C27" (at 202.692 42.545 0) (effects
@@ -4592,8 +4593,8 @@
   )
   (wire (pts (xy 200.66 40.64) (xy 200.66 38.1)) (stroke (width 0) (type default)) (uuid "9d153086-ae0d-5279-82aa-74d13c74d942"))
   (wire (pts (xy 200.66 45.72) (xy 200.66 48.26)) (stroke (width 0) (type default)) (uuid "ae69deb0-6f43-5137-931e-abb349a722c2"))
-  (symbol (lib_id "power:+3V3") (at 200.66 38.1 0) (unit 1) (exclude_from_sim no) (in_bom no) (on_board no) (dnp no) (uuid "dfd7d444-c545-549a-aa9d-50e6b5210881")
-  (property "Reference" "#PWR056" (at 200.66 41.91 0) (hide yes) (effects
+  (symbol (lib_id "power:+3V3") (at 200.66 38.1 0) (unit 1) (exclude_from_sim no) (in_bom no) (on_board no) (dnp no) (uuid "c8b8e775-32fa-57ea-8527-46ade13a84ee")
+  (property "Reference" "#PWR053" (at 200.66 41.91 0) (hide yes) (effects
   (font
     (size 1.27 1.27)
   )
@@ -4605,11 +4606,11 @@
 ))
   (property "Footprint" "" (at 200.66 38.1 0) (hide yes) (effects (font (size 1.27 1.27))))
   (property "Datasheet" "" (at 200.66 38.1 0) (hide yes) (effects (font (size 1.27 1.27))))
-  (pin "1" (uuid "93a64114-319e-5e74-9762-23ade4d80de5"))
-  (instances (project "dronefc" (path "/65114fa8-8777-518a-8f70-7e503e250b44/aaaad96c-afb8-57bb-9c70-6d0632bfce22" (reference "#PWR056") (unit 1))))
+  (pin "1" (uuid "d8345a86-fd1a-529a-b484-a9d59659a861"))
+  (instances (project "dronefc" (path "/65114fa8-8777-518a-8f70-7e503e250b44/aaaad96c-afb8-57bb-9c70-6d0632bfce22" (reference "#PWR053") (unit 1))))
   )
-  (symbol (lib_id "power:GND") (at 200.66 48.26 0) (unit 1) (exclude_from_sim no) (in_bom no) (on_board no) (dnp no) (uuid "a66c760f-de21-54a3-8e29-7f4faa99a03b")
-  (property "Reference" "#PWR057" (at 200.66 54.61 0) (hide yes) (effects
+  (symbol (lib_id "power:GND") (at 200.66 48.26 0) (unit 1) (exclude_from_sim no) (in_bom no) (on_board no) (dnp no) (uuid "52313781-9099-5755-8f58-72ecd9499341")
+  (property "Reference" "#PWR054" (at 200.66 54.61 0) (hide yes) (effects
   (font
     (size 1.27 1.27)
   )
@@ -4621,8 +4622,8 @@
 ))
   (property "Footprint" "" (at 200.66 48.26 0) (hide yes) (effects (font (size 1.27 1.27))))
   (property "Datasheet" "" (at 200.66 48.26 0) (hide yes) (effects (font (size 1.27 1.27))))
-  (pin "1" (uuid "0ea0693c-579c-51d5-ade6-ab48daa701c0"))
-  (instances (project "dronefc" (path "/65114fa8-8777-518a-8f70-7e503e250b44/aaaad96c-afb8-57bb-9c70-6d0632bfce22" (reference "#PWR057") (unit 1))))
+  (pin "1" (uuid "5947e573-33ef-5dbf-b533-dbe45e2be720"))
+  (instances (project "dronefc" (path "/65114fa8-8777-518a-8f70-7e503e250b44/aaaad96c-afb8-57bb-9c70-6d0632bfce22" (reference "#PWR054") (unit 1))))
   )
   (symbol (lib_id "Device:C_Small") (at 210.82 43.18 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "6eaaf680-ec7e-577b-928c-83af3dc545bb")
   (property "Reference" "C28" (at 212.852 42.545 0) (effects
@@ -4646,8 +4647,8 @@
   )
   (wire (pts (xy 210.82 40.64) (xy 210.82 38.1)) (stroke (width 0) (type default)) (uuid "92a42728-1ffd-5d96-a314-71654fd864a1"))
   (wire (pts (xy 210.82 45.72) (xy 210.82 48.26)) (stroke (width 0) (type default)) (uuid "de93b220-8028-5688-943b-bcef0861438f"))
-  (symbol (lib_id "power:+3V3") (at 210.82 38.1 0) (unit 1) (exclude_from_sim no) (in_bom no) (on_board no) (dnp no) (uuid "ea4a5e6b-0e26-5939-935f-d443fa02fd78")
-  (property "Reference" "#PWR058" (at 210.82 41.91 0) (hide yes) (effects
+  (symbol (lib_id "power:+3V3") (at 210.82 38.1 0) (unit 1) (exclude_from_sim no) (in_bom no) (on_board no) (dnp no) (uuid "0922d352-1750-5e26-97b4-56a5b7151651")
+  (property "Reference" "#PWR055" (at 210.82 41.91 0) (hide yes) (effects
   (font
     (size 1.27 1.27)
   )
@@ -4659,11 +4660,11 @@
 ))
   (property "Footprint" "" (at 210.82 38.1 0) (hide yes) (effects (font (size 1.27 1.27))))
   (property "Datasheet" "" (at 210.82 38.1 0) (hide yes) (effects (font (size 1.27 1.27))))
-  (pin "1" (uuid "6ec62b7f-add0-5a82-8f8d-2810fa6ddec7"))
-  (instances (project "dronefc" (path "/65114fa8-8777-518a-8f70-7e503e250b44/aaaad96c-afb8-57bb-9c70-6d0632bfce22" (reference "#PWR058") (unit 1))))
+  (pin "1" (uuid "7cf63bd5-1255-50af-88c0-0b2335a0fada"))
+  (instances (project "dronefc" (path "/65114fa8-8777-518a-8f70-7e503e250b44/aaaad96c-afb8-57bb-9c70-6d0632bfce22" (reference "#PWR055") (unit 1))))
   )
-  (symbol (lib_id "power:GND") (at 210.82 48.26 0) (unit 1) (exclude_from_sim no) (in_bom no) (on_board no) (dnp no) (uuid "d38b23cc-8fd9-55b0-b33e-b31d4495133e")
-  (property "Reference" "#PWR059" (at 210.82 54.61 0) (hide yes) (effects
+  (symbol (lib_id "power:GND") (at 210.82 48.26 0) (unit 1) (exclude_from_sim no) (in_bom no) (on_board no) (dnp no) (uuid "dfd7d444-c545-549a-aa9d-50e6b5210881")
+  (property "Reference" "#PWR056" (at 210.82 54.61 0) (hide yes) (effects
   (font
     (size 1.27 1.27)
   )
@@ -4675,8 +4676,8 @@
 ))
   (property "Footprint" "" (at 210.82 48.26 0) (hide yes) (effects (font (size 1.27 1.27))))
   (property "Datasheet" "" (at 210.82 48.26 0) (hide yes) (effects (font (size 1.27 1.27))))
-  (pin "1" (uuid "71a1f66b-14eb-5531-ae13-761254a950d9"))
-  (instances (project "dronefc" (path "/65114fa8-8777-518a-8f70-7e503e250b44/aaaad96c-afb8-57bb-9c70-6d0632bfce22" (reference "#PWR059") (unit 1))))
+  (pin "1" (uuid "93a64114-319e-5e74-9762-23ade4d80de5"))
+  (instances (project "dronefc" (path "/65114fa8-8777-518a-8f70-7e503e250b44/aaaad96c-afb8-57bb-9c70-6d0632bfce22" (reference "#PWR056") (unit 1))))
   )
   (symbol (lib_id "Device:C_Small") (at 223.52 45.72 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "1cbbee84-8ba5-55d1-b805-112a0b3da95f")
   (property "Reference" "C29" (at 225.552 45.085 0) (effects
@@ -4701,8 +4702,8 @@
   (wire (pts (xy 223.52 43.18) (xy 223.52 40.64)) (stroke (width 0) (type default)) (uuid "0255042f-cb87-5b80-9dfa-ff32160cb8d0"))
   (label "VCAP1" (at 223.52 40.64 90) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "9d3494cf-a03b-58d2-a77e-3f65cad83d97"))
   (wire (pts (xy 223.52 48.26) (xy 223.52 50.8)) (stroke (width 0) (type default)) (uuid "c4ffbc88-f43c-5d6d-bf70-97a946962dd4"))
-  (symbol (lib_id "power:GND") (at 223.52 50.8 0) (unit 1) (exclude_from_sim no) (in_bom no) (on_board no) (dnp no) (uuid "f7b9c1fe-cf81-55aa-b280-d6f036cad12a")
-  (property "Reference" "#PWR060" (at 223.52 57.15 0) (hide yes) (effects
+  (symbol (lib_id "power:GND") (at 223.52 50.8 0) (unit 1) (exclude_from_sim no) (in_bom no) (on_board no) (dnp no) (uuid "a66c760f-de21-54a3-8e29-7f4faa99a03b")
+  (property "Reference" "#PWR057" (at 223.52 57.15 0) (hide yes) (effects
   (font
     (size 1.27 1.27)
   )
@@ -4714,8 +4715,8 @@
 ))
   (property "Footprint" "" (at 223.52 50.8 0) (hide yes) (effects (font (size 1.27 1.27))))
   (property "Datasheet" "" (at 223.52 50.8 0) (hide yes) (effects (font (size 1.27 1.27))))
-  (pin "1" (uuid "3fd5b227-4f32-5b35-8236-f4a87c4d7772"))
-  (instances (project "dronefc" (path "/65114fa8-8777-518a-8f70-7e503e250b44/aaaad96c-afb8-57bb-9c70-6d0632bfce22" (reference "#PWR060") (unit 1))))
+  (pin "1" (uuid "0ea0693c-579c-51d5-ade6-ab48daa701c0"))
+  (instances (project "dronefc" (path "/65114fa8-8777-518a-8f70-7e503e250b44/aaaad96c-afb8-57bb-9c70-6d0632bfce22" (reference "#PWR057") (unit 1))))
   )
   (symbol (lib_id "Device:C_Small") (at 236.22 45.72 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "4492450e-00c1-5e68-a42e-e0a18e063d63")
   (property "Reference" "C30" (at 238.252 45.085 0) (effects
@@ -4740,8 +4741,8 @@
   (wire (pts (xy 236.22 43.18) (xy 236.22 40.64)) (stroke (width 0) (type default)) (uuid "f3561f2d-7861-554a-8f7b-810f4b0a71bd"))
   (label "VCAP2" (at 236.22 40.64 90) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "34f754f4-7e62-5734-b036-eb485a52fa90"))
   (wire (pts (xy 236.22 48.26) (xy 236.22 50.8)) (stroke (width 0) (type default)) (uuid "e0acedd3-9b6e-58a2-94c4-835b56dbd70b"))
-  (symbol (lib_id "power:GND") (at 236.22 50.8 0) (unit 1) (exclude_from_sim no) (in_bom no) (on_board no) (dnp no) (uuid "aa365fc1-74c9-5222-aed7-f860631e3eeb")
-  (property "Reference" "#PWR061" (at 236.22 57.15 0) (hide yes) (effects
+  (symbol (lib_id "power:GND") (at 236.22 50.8 0) (unit 1) (exclude_from_sim no) (in_bom no) (on_board no) (dnp no) (uuid "ea4a5e6b-0e26-5939-935f-d443fa02fd78")
+  (property "Reference" "#PWR058" (at 236.22 57.15 0) (hide yes) (effects
   (font
     (size 1.27 1.27)
   )
@@ -4753,8 +4754,8 @@
 ))
   (property "Footprint" "" (at 236.22 50.8 0) (hide yes) (effects (font (size 1.27 1.27))))
   (property "Datasheet" "" (at 236.22 50.8 0) (hide yes) (effects (font (size 1.27 1.27))))
-  (pin "1" (uuid "1ac5d9b8-1ba1-5124-b67e-70e4c43a824e"))
-  (instances (project "dronefc" (path "/65114fa8-8777-518a-8f70-7e503e250b44/aaaad96c-afb8-57bb-9c70-6d0632bfce22" (reference "#PWR061") (unit 1))))
+  (pin "1" (uuid "6ec62b7f-add0-5a82-8f8d-2810fa6ddec7"))
+  (instances (project "dronefc" (path "/65114fa8-8777-518a-8f70-7e503e250b44/aaaad96c-afb8-57bb-9c70-6d0632bfce22" (reference "#PWR058") (unit 1))))
   )
   (rectangle (start 257.2855 20.32) (end 307.641 62.5075) (stroke (width 0.1524) (type dash) (color 72 72 72 1)) (fill (type none)) (uuid "0b2307b8-21d2-5773-93cf-312f54ea91ba"))
   (text "Reset and boot" (exclude_from_sim no) (at 258.5555 24.765 0) (effects (font (size 2.032 2.032) (thickness 0.254) (bold yes)) (justify left bottom)) (uuid "5d4b3966-077e-5505-9cd8-8ccc86f0bc54"))
@@ -4781,8 +4782,8 @@
   (wire (pts (xy 264.16 43.18) (xy 264.16 40.64)) (stroke (width 0) (type default)) (uuid "600833e8-3253-5e64-9aa6-ff94d5aec2aa"))
   (label "NRST" (at 264.16 40.64 90) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "df59a933-9fed-53fd-8c3b-aaf64a671e26"))
   (wire (pts (xy 264.16 48.26) (xy 264.16 50.8)) (stroke (width 0) (type default)) (uuid "2b7ebecf-5977-5393-babd-be99ed178571"))
-  (symbol (lib_id "power:GND") (at 264.16 50.8 0) (unit 1) (exclude_from_sim no) (in_bom no) (on_board no) (dnp no) (uuid "9e86f9d5-cc51-58c7-a480-2f0ae8abe839")
-  (property "Reference" "#PWR062" (at 264.16 57.15 0) (hide yes) (effects
+  (symbol (lib_id "power:GND") (at 264.16 50.8 0) (unit 1) (exclude_from_sim no) (in_bom no) (on_board no) (dnp no) (uuid "d38b23cc-8fd9-55b0-b33e-b31d4495133e")
+  (property "Reference" "#PWR059" (at 264.16 57.15 0) (hide yes) (effects
   (font
     (size 1.27 1.27)
   )
@@ -4794,8 +4795,8 @@
 ))
   (property "Footprint" "" (at 264.16 50.8 0) (hide yes) (effects (font (size 1.27 1.27))))
   (property "Datasheet" "" (at 264.16 50.8 0) (hide yes) (effects (font (size 1.27 1.27))))
-  (pin "1" (uuid "caabe183-6fb2-585b-88aa-0de8cb97ea58"))
-  (instances (project "dronefc" (path "/65114fa8-8777-518a-8f70-7e503e250b44/aaaad96c-afb8-57bb-9c70-6d0632bfce22" (reference "#PWR062") (unit 1))))
+  (pin "1" (uuid "71a1f66b-14eb-5531-ae13-761254a950d9"))
+  (instances (project "dronefc" (path "/65114fa8-8777-518a-8f70-7e503e250b44/aaaad96c-afb8-57bb-9c70-6d0632bfce22" (reference "#PWR059") (unit 1))))
   )
   (symbol (lib_id "Device:R_Small") (at 276.86 45.72 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "a1fb2c90-9476-5e71-9212-fdae39784599")
   (property "Reference" "R12" (at 278.892 45.085 0) (effects
@@ -4820,8 +4821,8 @@
   (wire (pts (xy 276.86 43.18) (xy 276.86 40.64)) (stroke (width 0) (type default)) (uuid "456bfe67-cf48-526c-950b-8ef3b300cc65"))
   (label "BOOT0" (at 276.86 40.64 90) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "66356ce9-fb22-5f32-828e-fb4c0ec35122"))
   (wire (pts (xy 276.86 48.26) (xy 276.86 50.8)) (stroke (width 0) (type default)) (uuid "d0d6d282-95cb-5ccb-a48a-d7c29f664669"))
-  (symbol (lib_id "power:GND") (at 276.86 50.8 0) (unit 1) (exclude_from_sim no) (in_bom no) (on_board no) (dnp no) (uuid "862d0e0b-b6b4-562c-8548-8ffaeca20cf2")
-  (property "Reference" "#PWR063" (at 276.86 57.15 0) (hide yes) (effects
+  (symbol (lib_id "power:GND") (at 276.86 50.8 0) (unit 1) (exclude_from_sim no) (in_bom no) (on_board no) (dnp no) (uuid "f7b9c1fe-cf81-55aa-b280-d6f036cad12a")
+  (property "Reference" "#PWR060" (at 276.86 57.15 0) (hide yes) (effects
   (font
     (size 1.27 1.27)
   )
@@ -4833,8 +4834,8 @@
 ))
   (property "Footprint" "" (at 276.86 50.8 0) (hide yes) (effects (font (size 1.27 1.27))))
   (property "Datasheet" "" (at 276.86 50.8 0) (hide yes) (effects (font (size 1.27 1.27))))
-  (pin "1" (uuid "ca2a7fbe-ab0d-54b0-949e-9a33038a2269"))
-  (instances (project "dronefc" (path "/65114fa8-8777-518a-8f70-7e503e250b44/aaaad96c-afb8-57bb-9c70-6d0632bfce22" (reference "#PWR063") (unit 1))))
+  (pin "1" (uuid "3fd5b227-4f32-5b35-8236-f4a87c4d7772"))
+  (instances (project "dronefc" (path "/65114fa8-8777-518a-8f70-7e503e250b44/aaaad96c-afb8-57bb-9c70-6d0632bfce22" (reference "#PWR060") (unit 1))))
   )
   (symbol (lib_id "Connector:TestPoint") (at 289.56 40.64 0) (unit 1) (exclude_from_sim no) (in_bom no) (on_board yes) (dnp no) (uuid "f0aee210-a346-5310-ae9e-7c1a9580f741")
   (property "Reference" "TP3" (at 289.56 33.782 0) (effects
@@ -4902,8 +4903,8 @@
   (wire (pts (xy 337.82 45.72) (xy 337.82 48.26)) (stroke (width 0) (type default)) (uuid "0ee51544-dde3-5e99-a044-c148130efe25"))
   (wire (pts (xy 341.63 40.64) (xy 344.17 40.64)) (stroke (width 0) (type default)) (uuid "45ac2b24-0ea3-5b10-85cd-064ba8b01753"))
   (label "HSE_OUT" (at 344.17 40.64 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "7c3f515b-e2da-5f25-a4f9-974b64d2ab21"))
-  (symbol (lib_id "power:GND") (at 337.82 48.26 0) (unit 1) (exclude_from_sim no) (in_bom no) (on_board no) (dnp no) (uuid "b97c9e7d-ff65-5b0f-8900-a118637f7995")
-  (property "Reference" "#PWR064" (at 337.82 54.61 0) (hide yes) (effects
+  (symbol (lib_id "power:GND") (at 337.82 48.26 0) (unit 1) (exclude_from_sim no) (in_bom no) (on_board no) (dnp no) (uuid "aa365fc1-74c9-5222-aed7-f860631e3eeb")
+  (property "Reference" "#PWR061" (at 337.82 54.61 0) (hide yes) (effects
   (font
     (size 1.27 1.27)
   )
@@ -4915,8 +4916,8 @@
 ))
   (property "Footprint" "" (at 337.82 48.26 0) (hide yes) (effects (font (size 1.27 1.27))))
   (property "Datasheet" "" (at 337.82 48.26 0) (hide yes) (effects (font (size 1.27 1.27))))
-  (pin "1" (uuid "f5738bd3-0f78-5b8d-9a17-6830c1125fb7"))
-  (instances (project "dronefc" (path "/65114fa8-8777-518a-8f70-7e503e250b44/aaaad96c-afb8-57bb-9c70-6d0632bfce22" (reference "#PWR064") (unit 1))))
+  (pin "1" (uuid "1ac5d9b8-1ba1-5124-b67e-70e4c43a824e"))
+  (instances (project "dronefc" (path "/65114fa8-8777-518a-8f70-7e503e250b44/aaaad96c-afb8-57bb-9c70-6d0632bfce22" (reference "#PWR061") (unit 1))))
   )
   (symbol (lib_id "Device:C_Small") (at 358.14 48.26 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "edf33b1b-e493-59fd-9e59-12229a3f3d35")
   (property "Reference" "C32" (at 360.172 47.625 0) (effects
@@ -4941,8 +4942,8 @@
   (wire (pts (xy 358.14 45.72) (xy 358.14 43.18)) (stroke (width 0) (type default)) (uuid "55b27379-dbbe-569c-81e4-b31af68c51d5"))
   (label "HSE_IN" (at 358.14 43.18 90) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "05a19e4a-2942-5988-9351-facc6a71c520"))
   (wire (pts (xy 358.14 50.8) (xy 358.14 53.34)) (stroke (width 0) (type default)) (uuid "ee8a5f93-8c2d-58d7-a75b-bd4864786de6"))
-  (symbol (lib_id "power:GND") (at 358.14 53.34 0) (unit 1) (exclude_from_sim no) (in_bom no) (on_board no) (dnp no) (uuid "333180fa-2cdb-50be-a971-827521ee5a34")
-  (property "Reference" "#PWR065" (at 358.14 59.69 0) (hide yes) (effects
+  (symbol (lib_id "power:GND") (at 358.14 53.34 0) (unit 1) (exclude_from_sim no) (in_bom no) (on_board no) (dnp no) (uuid "9e86f9d5-cc51-58c7-a480-2f0ae8abe839")
+  (property "Reference" "#PWR062" (at 358.14 59.69 0) (hide yes) (effects
   (font
     (size 1.27 1.27)
   )
@@ -4954,8 +4955,8 @@
 ))
   (property "Footprint" "" (at 358.14 53.34 0) (hide yes) (effects (font (size 1.27 1.27))))
   (property "Datasheet" "" (at 358.14 53.34 0) (hide yes) (effects (font (size 1.27 1.27))))
-  (pin "1" (uuid "89bbf927-96ef-5c8b-9e83-11a5cb0b5707"))
-  (instances (project "dronefc" (path "/65114fa8-8777-518a-8f70-7e503e250b44/aaaad96c-afb8-57bb-9c70-6d0632bfce22" (reference "#PWR065") (unit 1))))
+  (pin "1" (uuid "caabe183-6fb2-585b-88aa-0de8cb97ea58"))
+  (instances (project "dronefc" (path "/65114fa8-8777-518a-8f70-7e503e250b44/aaaad96c-afb8-57bb-9c70-6d0632bfce22" (reference "#PWR062") (unit 1))))
   )
   (symbol (lib_id "Device:C_Small") (at 370.84 48.26 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "410deaa8-efa5-5622-b53a-aca086cd316c")
   (property "Reference" "C33" (at 372.872 47.625 0) (effects
@@ -4980,8 +4981,8 @@
   (wire (pts (xy 370.84 45.72) (xy 370.84 43.18)) (stroke (width 0) (type default)) (uuid "3d038aa5-c0f0-560f-8df8-0b0708c6e20a"))
   (label "HSE_OUT" (at 370.84 43.18 90) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "5cdc38fa-0cfa-5653-bb7b-608d06c448e9"))
   (wire (pts (xy 370.84 50.8) (xy 370.84 53.34)) (stroke (width 0) (type default)) (uuid "18aad14b-3e58-5f7d-982b-c96b6e116411"))
-  (symbol (lib_id "power:GND") (at 370.84 53.34 0) (unit 1) (exclude_from_sim no) (in_bom no) (on_board no) (dnp no) (uuid "bfb3ec72-1ef3-519c-8b34-981371f8cc9a")
-  (property "Reference" "#PWR066" (at 370.84 59.69 0) (hide yes) (effects
+  (symbol (lib_id "power:GND") (at 370.84 53.34 0) (unit 1) (exclude_from_sim no) (in_bom no) (on_board no) (dnp no) (uuid "862d0e0b-b6b4-562c-8548-8ffaeca20cf2")
+  (property "Reference" "#PWR063" (at 370.84 59.69 0) (hide yes) (effects
   (font
     (size 1.27 1.27)
   )
@@ -4993,8 +4994,8 @@
 ))
   (property "Footprint" "" (at 370.84 53.34 0) (hide yes) (effects (font (size 1.27 1.27))))
   (property "Datasheet" "" (at 370.84 53.34 0) (hide yes) (effects (font (size 1.27 1.27))))
-  (pin "1" (uuid "45afe2a7-e758-5394-94c7-504dcb70b2da"))
-  (instances (project "dronefc" (path "/65114fa8-8777-518a-8f70-7e503e250b44/aaaad96c-afb8-57bb-9c70-6d0632bfce22" (reference "#PWR066") (unit 1))))
+  (pin "1" (uuid "ca2a7fbe-ab0d-54b0-949e-9a33038a2269"))
+  (instances (project "dronefc" (path "/65114fa8-8777-518a-8f70-7e503e250b44/aaaad96c-afb8-57bb-9c70-6d0632bfce22" (reference "#PWR063") (unit 1))))
   )
   (rectangle (start 20.32 207.01) (end 107.235 252.015) (stroke (width 0.1524) (type dash) (color 72 72 72 1)) (fill (type none)) (uuid "bfa8f490-18e8-58d9-94b4-ccee15c8a95c"))
   (text "Status LEDs" (exclude_from_sim no) (at 21.59 211.455 0) (effects (font (size 2.032 2.032) (thickness 0.254) (bold yes)) (justify left bottom)) (uuid "2d09f960-cffb-5906-bccd-cf1bac21b010"))
@@ -5046,8 +5047,8 @@
   (wire (pts (xy 48.26 223.52) (xy 45.72 223.52)) (stroke (width 0) (type default)) (uuid "d2cf5d43-dabf-5ffc-8e92-f6d996292094"))
   (label "LED0_K" (at 45.72 223.52 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "9f2bd9a3-7ed3-5048-b959-2aaf55f6ac35"))
   (wire (pts (xy 53.34 223.52) (xy 55.88 223.52)) (stroke (width 0) (type default)) (uuid "58fe1ff2-081b-502b-aa80-93e22eba1099"))
-  (symbol (lib_id "power:+3V3") (at 55.88 223.52 270) (unit 1) (exclude_from_sim no) (in_bom no) (on_board no) (dnp no) (uuid "085ab313-4baa-57ad-a60e-3c204423ca55")
-  (property "Reference" "#PWR067" (at 52.07 223.52 0) (hide yes) (effects
+  (symbol (lib_id "power:+3V3") (at 55.88 223.52 270) (unit 1) (exclude_from_sim no) (in_bom no) (on_board no) (dnp no) (uuid "b97c9e7d-ff65-5b0f-8900-a118637f7995")
+  (property "Reference" "#PWR064" (at 52.07 223.52 0) (hide yes) (effects
   (font
     (size 1.27 1.27)
   )
@@ -5059,8 +5060,8 @@
 ))
   (property "Footprint" "" (at 55.88 223.52 0) (hide yes) (effects (font (size 1.27 1.27))))
   (property "Datasheet" "" (at 55.88 223.52 0) (hide yes) (effects (font (size 1.27 1.27))))
-  (pin "1" (uuid "5170ffde-2746-5cc9-add1-ecd71f9cc24a"))
-  (instances (project "dronefc" (path "/65114fa8-8777-518a-8f70-7e503e250b44/aaaad96c-afb8-57bb-9c70-6d0632bfce22" (reference "#PWR067") (unit 1))))
+  (pin "1" (uuid "f5738bd3-0f78-5b8d-9a17-6830c1125fb7"))
+  (instances (project "dronefc" (path "/65114fa8-8777-518a-8f70-7e503e250b44/aaaad96c-afb8-57bb-9c70-6d0632bfce22" (reference "#PWR064") (unit 1))))
   )
   (symbol (lib_id "Device:R_Small") (at 66.04 231.14 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "171ac080-a884-5ff3-aa09-819f098d8a48")
   (property "Reference" "R14" (at 68.072 230.505 0) (effects
@@ -5110,8 +5111,8 @@
   (wire (pts (xy 88.9 223.52) (xy 86.36 223.52)) (stroke (width 0) (type default)) (uuid "ae28fbe4-0759-5601-8186-d251066849ed"))
   (label "LED1_K" (at 86.36 223.52 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "46607c31-a8da-58d6-90b3-7d5c6cb74ff8"))
   (wire (pts (xy 93.98 223.52) (xy 96.52 223.52)) (stroke (width 0) (type default)) (uuid "49f07fd1-0880-564e-8d61-96e1dab699e3"))
-  (symbol (lib_id "power:+3V3") (at 96.52 223.52 270) (unit 1) (exclude_from_sim no) (in_bom no) (on_board no) (dnp no) (uuid "892ba0b4-f0f3-57e9-bb67-95ce83fd5a99")
-  (property "Reference" "#PWR068" (at 92.71 223.52 0) (hide yes) (effects
+  (symbol (lib_id "power:+3V3") (at 96.52 223.52 270) (unit 1) (exclude_from_sim no) (in_bom no) (on_board no) (dnp no) (uuid "333180fa-2cdb-50be-a971-827521ee5a34")
+  (property "Reference" "#PWR065" (at 92.71 223.52 0) (hide yes) (effects
   (font
     (size 1.27 1.27)
   )
@@ -5123,8 +5124,8 @@
 ))
   (property "Footprint" "" (at 96.52 223.52 0) (hide yes) (effects (font (size 1.27 1.27))))
   (property "Datasheet" "" (at 96.52 223.52 0) (hide yes) (effects (font (size 1.27 1.27))))
-  (pin "1" (uuid "68673d4d-aafc-510a-825e-392cba3b6cef"))
-  (instances (project "dronefc" (path "/65114fa8-8777-518a-8f70-7e503e250b44/aaaad96c-afb8-57bb-9c70-6d0632bfce22" (reference "#PWR068") (unit 1))))
+  (pin "1" (uuid "89bbf927-96ef-5c8b-9e83-11a5cb0b5707"))
+  (instances (project "dronefc" (path "/65114fa8-8777-518a-8f70-7e503e250b44/aaaad96c-afb8-57bb-9c70-6d0632bfce22" (reference "#PWR065") (unit 1))))
   )
   (rectangle (start 114.855 207.01) (end 160.067 244.6555) (stroke (width 0.1524) (type dash) (color 72 72 72 1)) (fill (type none)) (uuid "e60993b2-0bcc-5173-8a8a-4d402887c17c"))
   (text "Debug pads (SWD)" (exclude_from_sim no) (at 116.125 211.455 0) (effects (font (size 2.032 2.032) (thickness 0.254) (bold yes)) (justify left bottom)) (uuid "4958e3d3-e68a-5413-9bb3-19983470ae67"))
@@ -5181,8 +5182,8 @@
   (instances (project "dronefc" (path "/65114fa8-8777-518a-8f70-7e503e250b44/aaaad96c-afb8-57bb-9c70-6d0632bfce22" (reference "TP5") (unit 1))))
   )
   (wire (pts (xy 144.78 228.6) (xy 144.78 231.14)) (stroke (width 0) (type default)) (uuid "22d00612-a9ce-50dd-8c0f-a7578ede6d80"))
-  (symbol (lib_id "power:+3V3") (at 144.78 231.14 180) (unit 1) (exclude_from_sim no) (in_bom no) (on_board no) (dnp no) (uuid "34644c16-896b-5d4a-ab2e-26faf655b3d2")
-  (property "Reference" "#PWR069" (at 144.78 227.33 0) (hide yes) (effects
+  (symbol (lib_id "power:+3V3") (at 144.78 231.14 180) (unit 1) (exclude_from_sim no) (in_bom no) (on_board no) (dnp no) (uuid "bfb3ec72-1ef3-519c-8b34-981371f8cc9a")
+  (property "Reference" "#PWR066" (at 144.78 227.33 0) (hide yes) (effects
   (font
     (size 1.27 1.27)
   )
@@ -5194,8 +5195,8 @@
 ))
   (property "Footprint" "" (at 144.78 231.14 0) (hide yes) (effects (font (size 1.27 1.27))))
   (property "Datasheet" "" (at 144.78 231.14 0) (hide yes) (effects (font (size 1.27 1.27))))
-  (pin "1" (uuid "c59573dd-e642-5c3e-b999-a4d8f2ef6e1b"))
-  (instances (project "dronefc" (path "/65114fa8-8777-518a-8f70-7e503e250b44/aaaad96c-afb8-57bb-9c70-6d0632bfce22" (reference "#PWR069") (unit 1))))
+  (pin "1" (uuid "45afe2a7-e758-5394-94c7-504dcb70b2da"))
+  (instances (project "dronefc" (path "/65114fa8-8777-518a-8f70-7e503e250b44/aaaad96c-afb8-57bb-9c70-6d0632bfce22" (reference "#PWR066") (unit 1))))
   )
   (symbol (lib_id "Connector:TestPoint") (at 152.4 228.6 0) (unit 1) (exclude_from_sim no) (in_bom no) (on_board yes) (dnp no) (uuid "bdc2ed5d-69ef-5f5e-a612-19b2cfe7ba19")
   (property "Reference" "TP6" (at 152.4 221.742 0) (effects
@@ -5214,8 +5215,8 @@
   (instances (project "dronefc" (path "/65114fa8-8777-518a-8f70-7e503e250b44/aaaad96c-afb8-57bb-9c70-6d0632bfce22" (reference "TP6") (unit 1))))
   )
   (wire (pts (xy 152.4 228.6) (xy 152.4 231.14)) (stroke (width 0) (type default)) (uuid "150a2061-b320-568a-8e30-8e9c58fa5974"))
-  (symbol (lib_id "power:GND") (at 152.4 231.14 0) (unit 1) (exclude_from_sim no) (in_bom no) (on_board no) (dnp no) (uuid "21e90880-9c17-547b-b55e-71ebacf38139")
-  (property "Reference" "#PWR070" (at 152.4 237.49 0) (hide yes) (effects
+  (symbol (lib_id "power:GND") (at 152.4 231.14 0) (unit 1) (exclude_from_sim no) (in_bom no) (on_board no) (dnp no) (uuid "085ab313-4baa-57ad-a60e-3c204423ca55")
+  (property "Reference" "#PWR067" (at 152.4 237.49 0) (hide yes) (effects
   (font
     (size 1.27 1.27)
   )
@@ -5227,7 +5228,7 @@
 ))
   (property "Footprint" "" (at 152.4 231.14 0) (hide yes) (effects (font (size 1.27 1.27))))
   (property "Datasheet" "" (at 152.4 231.14 0) (hide yes) (effects (font (size 1.27 1.27))))
-  (pin "1" (uuid "5ba8a934-e542-568a-9919-95b7fe3fe4d7"))
-  (instances (project "dronefc" (path "/65114fa8-8777-518a-8f70-7e503e250b44/aaaad96c-afb8-57bb-9c70-6d0632bfce22" (reference "#PWR070") (unit 1))))
+  (pin "1" (uuid "5170ffde-2746-5cc9-add1-ecd71f9cc24a"))
+  (instances (project "dronefc" (path "/65114fa8-8777-518a-8f70-7e503e250b44/aaaad96c-afb8-57bb-9c70-6d0632bfce22" (reference "#PWR067") (unit 1))))
   )
 )

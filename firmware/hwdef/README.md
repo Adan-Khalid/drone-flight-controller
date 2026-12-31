@@ -12,7 +12,7 @@ The pin map is explained in `docs/PIN_PLAN.md`. It is derived from ArduPilot's M
 
 ## Building in GitHub Actions
 
-The workflow `.github/workflows/firmware.yml` builds the bootloader and Copter for this board at a fixed ArduPilot commit whenever a file in this folder changes. The size report and build log are attached to the workflow run. No firmware file is offered for download, because the board number in it is only a test number.
+The workflow `.github/workflows/firmware.yml` builds the bootloader and Copter for this board at a fixed ArduPilot commit whenever a file in this folder changes. The last result: [reports/firmware/firmware_build.md](../../reports/firmware/firmware_build.md). The size report and build log are attached to the workflow run. No firmware file is offered for download, because the board number in it is only a test number.
 
 ## Building at home (WSL2 Ubuntu on Windows)
 

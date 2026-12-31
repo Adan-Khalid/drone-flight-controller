@@ -96,7 +96,7 @@ Each requirement has a target and the test that proves it. "Design target" means
 | --- | --- | --- |
 | Every pin has the function the plan gives it | netlist check, pin by pin, and ArduPilot's board-file processor | done: 0 mismatches, pass |
 | DMA allocation for the board file | ArduPilot's `chibios_hwdef.py` at a pinned commit (`scripts/check_hwdef.py`, also in CI) | no unresolved DMA; IMU buses and motor timers on their own streams (done: pass) |
-| Board file compiles | Firmware workflow in GitHub Actions (`.github/workflows/firmware.yml`) | bootloader and Copter build; scripting, FFT and ESC telemetry are in |
+| Board file compiles | Firmware workflow in GitHub Actions (`.github/workflows/firmware.yml`) | done: bootloader and Copter build; scripting, FFT and ESC telemetry are in (`reports/firmware/firmware_build.md`) |
 | Regulator: frequency limits, ripple, current limit, inductor, soft-start, conduction loss from 6.0 to 26.7 V | `scripts/design_calcs.py` with the LT8641 datasheet equations | R1 and R2 targets met with margin (done: `reports/design_calcs.md`) |
 | Sensor supply filter (10 Ω and 10 µF before the LDO) | KiCad's simulator, AC analysis (`docs/SIMULATION_GUIDE.md`) | done: attenuation at both regulator frequencies matches the calculation |
 | Battery divider and filter feeding the ADC | Python calculation and KiCad's simulator, step and AC analysis | done: settling and corner frequency match the calculation; full scale covers 26.7 V |

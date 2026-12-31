@@ -24,6 +24,7 @@ A flight controller is the small computer at the centre of a drone. Many times a
 | KiCad design rules check (DRC) of the board | **0 violations, 0 unconnected items, 0 differences from the schematic** | `reports/kicad/drc.json` |
 | Schematic compared pin by pin with the circuit description | **0 mismatches** over 113 parts and 81 nets | `reports/hardware/netlist_check.md` |
 | ArduPilot's board-file processor: every peripheral that asks for DMA gets it, sensors and motors on their own streams | **pass** | `reports/firmware/hwdef_check.md` |
+| ArduPilot Copter and its bootloader compiled for this board | **builds**, 1426 KB, 86 % of the space for it | `reports/firmware/firmware_build.md` |
 | Three circuits simulated in KiCad's simulator against the hand calculations | **10 of 10 checks agree** | `reports/sim/comparison.md` |
 | Parts cost per board (LCSC single-unit prices) | **$51.78**, 94 parts of 45 types | `reports/hardware/cost.md` |
 
@@ -154,6 +155,7 @@ No dataset. Facts come from part datasheets, JLCPCB's and LCSC's pages and ArduP
 ## Limitations and next steps
 
 - Not built and not tested. Every number above is a calculation or a check, not a measurement.
+- The firmware compiles for this board, but it has never run on one.
 - A clean rule check proves clearances and connections, not that the circuit works. That needs a built board on the bench, and none has been ordered.
 - Connect 2S and 3S packs to the battery solder pads. One pin of the ESC connector is rated 1 A, which is enough only from 4S up ([report](reports/hardware/layout_check.md)).
 - The points still open before an order are listed at the end of [docs/DESIGN_REVIEW.md](docs/DESIGN_REVIEW.md).
@@ -168,7 +170,7 @@ No dataset. Facts come from part datasheets, JLCPCB's and LCSC's pages and ArduP
 | KiCad 10 (schematic, 4-layer layout, ERC, DRC, Gerbers, 3D render) | `hardware/kicad/`, `reports/kicad/`, `hardware/fab/`, `assets/` |
 | Python with KiCad's `pcbnew` library | `hardware/gen/build_board.py`, `hardware/gen/finish_board.py`, `hardware/gen/check_layout.py` |
 | C++ grid router | `hardware/gen/router.cpp` |
-| ArduPilot board definition and its DMA tool | `firmware/hwdef/DroneFC-H743/`, `scripts/check_hwdef.py`, `tests/test_hwdef.py` |
+| ArduPilot board definition, its DMA tool and a firmware build | `firmware/hwdef/DroneFC-H743/`, `scripts/check_hwdef.py`, `tests/test_hwdef.py`, `.github/workflows/firmware.yml` |
 | KiCad's simulator (ngspice) from Python | `sim/`, `scripts/run_simulations.py`, `reports/sim/` |
 | Datasheet calculations in Python | `src/fcboard/`, `scripts/design_calcs.py`, `tests/test_calcs.py` |
 | BOM and cost from LCSC data | `scripts/bom_cost.py`, `reports/hardware/cost.md` |

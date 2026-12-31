@@ -63,7 +63,10 @@ def schematic():
     """All sheets as docs/schematic.pdf, and the power sheet (page 2) as a picture."""
     out = Path("docs/schematic.pdf")
     subprocess.run([kicad_cli(), "sch", "export", "pdf", "-o", str(out), SCHEMATIC], check=True, capture_output=True)
-    pdfium.PdfDocument(out)[1].render(scale=2.0).to_pil().save(ASSETS / "schematic_power.png")
+    page = pdfium.PdfDocument(out)[1].render(scale=2.4).to_pil()
+    w, h = page.size                 # without the empty right and lower part of the sheet
+    page.crop((int(0.04 * w), int(0.06 * h), int(0.915 * w), int(0.84 * h))).save(
+        ASSETS / "schematic_power.png", optimize=True)
 
 
 # what each net means to the person holding the soldering iron

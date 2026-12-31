@@ -6,7 +6,9 @@ authors:
   - family-names: Khalid
     given-names: Adan
     affiliation: "NUST College of Electrical and Mechanical Engineering"
-version: 0.1.0
+version: 1.0.0
+date-released: "2026-12-31"
+repository-code: "https://github.com/Adan-Khalid/drone-flight-controller"
 license: CERN-OHL-P-2.0
 keywords:
   - flight controller

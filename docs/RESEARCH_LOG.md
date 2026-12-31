@@ -8,7 +8,7 @@ Background research for a drone flight controller board that runs ArduPilot, com
 
 - **What a flight controller does.** It reads gyroscopes and accelerometers at kilohertz rates, a barometer for height and usually a GPS and compass, runs an estimator (ArduPilot uses an extended Kalman filter) and a control loop, and sends a speed command to each motor's ESC. Everything else on a drone plugs into it: radio receiver, telemetry radio, GPS, battery monitor, companion computer.
 - **Why the board design matters.** ArduPilot's own guidance is that accelerometer readings are combined with barometer and GPS data, and that "with excessive vibrations, the estimate can be thrown off". Vibration levels "below 30m/s/s are normally acceptable", above 30 "may have problems" and above 60 "nearly always have problems with position or altitude hold" [A1]. Sensor placement, supply noise and mounting are board-level decisions that decide where a design lands on that scale.
-- **Users of this work.** Engineers who want an open flight controller design they can check, and my later drone projects that need real hardware (trajectory tracking, sensor fusion, drone audition).
+- **Users of this work.** Engineers who want an open flight controller design they can check.
 
 ## 2. Tools
 
@@ -42,6 +42,7 @@ Background research for a drone flight controller board that runs ArduPilot, com
 | DShot needs one `TIMn_UP` DMA stream per output timer unless a pin is marked `NODMA`; bidirectional DShot (`BIDIR`) also needs a `TIMn_CHx` DMA for input capture and does not work on complementary (CHxN) channels; all outputs on one timer share one protocol | [F7], [F8], [F9] | Opened (from `chibios_hwdef.py` and the MatekH743 files) |
 | Harmonic notch filtering: "virtually all vibrations originate from the motor's rotational frequency"; ESC RPM telemetry is "generally the best source"; the FFT mode needs an F7 or H7 class board | [F10] | Opened |
 | Bidirectional DShot needs ESC firmware BLHeli32 32.7+, BLHeli_S 16.73+ (Bluejay or JESC) or AM32; DShot300 or 600 preferred; DShot600 "recommended for most vehicles" | [F8], [F11] | Opened |
+| DShot600: one bit lasts 1.67 µs; a 0 is high for 625 ns, a 1 for 1250 ns | [F15] | Opened |
 | Autopilot outputs are "usually only at 3.3V levels"; the docs suggest buffers where 5 V signalling is needed and keeping signal wires away from power wires | [F11], [F12] | Opened |
 | Mount the board "close to the center of gravity" | [A2] | Opened |
 
@@ -150,7 +151,7 @@ These were read from the datasheet PDFs themselves (text extracted from the PDF)
 | TI TCAN1044V (SLLSFG2, Dec 2019) | Supply current dominant 45 mA typical, 70 mA maximum (60 Ω load); recessive 4.5 / 7.5 mA; 130 mA maximum with a bus fault | [W21] | Opened |
 | STM32H743 (DS12110 Rev 7, April 2019, older revision) | Run current at 480 MHz, VOS0, all peripherals on: 220 mA typical, 342 mA maximum at 25 °C, 436 mA at 85 °C (Table 130); ADC sample capacitor 4 pF typical, external input impedance 50 kΩ maximum; analog pins PA0, PA1, PC2, PC3, PA4, PA5 and others accept 0 mA positive injection (Table 59); 480 MHz only on silicon revision V | [M4] | Opened; re-check against Rev 11 when ST's PDF opens |
 | STM32H743 output pins (DS12110 Rev 7) | Output current sunk by any I/O and control pin: 20 mA maximum; total for all pins 140 mA | [M4] | Opened |
-| KiCad 10 simulator | ngspice built in; runs only in the Schematic Editor's simulator window (`kicad-cli` 10.0.8 has no simulation command, checked with `kicad-cli --help`); exports plots as PNG and data as CSV | [T19] | Opened; checked locally |
+| KiCad 10 simulator | ngspice built in, used from the Schematic Editor's simulator window (`kicad-cli` 10.0.8 has no simulation command, checked with `kicad-cli --help`). The same simulator is the file `ngspice.dll` in KiCad's `bin` folder and can be called from a script, which `scripts/run_simulations.py` does | [T19] | Opened; checked locally |
 | IPC-2221 trace current | I = k ΔT^0.44 A^0.725, A in mil², k = 0.048 outer and 0.024 inner (KiCad 10.0 PCB calculator source) | [T18] | Opened |
 | JLCPCB 4-layer 1.6 mm stack-up JLC04161H-7628 | Outer copper 0.035 mm, prepreg 7628 0.2104 mm, inner copper 0.0152 mm, core 1.065 mm | [J10] | Opened |
 
@@ -176,12 +177,16 @@ These were read from the datasheet PDFs themselves (text extracted from the PDF)
 | OpenFC-Lite (2026) | RP2354B; BMI270 | KiCad, CERN-OHL-S-2.0, OSHWA certified; marked beta | Runs Betaflight, not ArduPilot | [O7] |
 | STM32H743 flight controller (Emrecanbl, 2025) | STM32H743VIT; BMI088, BMP280 | KiCad 9; no licence | Custom firmware "in development"; no test results | [O8] |
 | University student H743 board (2026) | STM32H743; BMI088 + ICM20602, BMP388 | Altium files and thesis; no licence | Flew 3 tests on ArduPilot, but the SD card was "Not functional", the compass failed, and a 26 MHz crystal had to be replaced by 24 MHz | [O9], [O10] |
+| SAL-FC (salehali22, read 31 Dec 2026) | STM32H743VIT6; ICM-42688-P and BMI270 on separate SPI buses, BMP388 | KiCad, CERN-OHL-S-2.0 | Built board, 6 layers, 40.5 x 40.5 mm; good specification and pinout tables | [O15] |
+| h743-flight-controller (CK20000, read 31 Dec 2026) | STM32H743; ICM-42688-P and BMI270, two barometers | KiCad 9, CERN-OHL-S-2.0 | Designed, not built; 36 x 36 mm, 8 layers; publishes calculated results, a simulation of the USB input and bring-up notes | [O16] |
+| Dron 01 (Adc-alt, read 31 Dec 2026) | STM32H743VIT6; ICM-45686, SPA06-003 | Documents and pictures only, no design files; no licence | 36 x 36 mm, 6 layers; explains its choices and publishes electrical and thermal simulations | [O17] |
+| MiniF405-HD (yaswanth-yashu, read 31 Dec 2026) | STM32F405; ICM-42688-P, BMP280 | KiCad 10, MIT | Designed, not built; 4 layers; clear lists of what is done and not done | [O18] |
 | Holybro Kakute H7 v2 (closed) | STM32H743; BMI270, BMP280; 128 MB flash log | Closed | 35 x 35 mm, 3S to 8S, $52.00; supported by ArduPilot | [O11], [O12] |
 | Holybro Pixhawk 6C (closed) | STM32H743 + STM32F103 IO; ICM-42688-P plus a Bosch IMU, MS5611 | Closed (standard DS-018 published) | $199.00 | [O13], [O14] |
 
-**What this board does differently.** None of the open designs opened above publishes power-stage design calculations, measured IMU noise or vibration, or a bring-up and test report; none of the KiCad ones shows ERC and DRC running in CI that could be checked. The student H743 board shows what goes wrong without a design review (crystal frequency, SD card, compass). This board's contribution is the engineering record: requirements, a pin plan checked against ArduPilot's DMA rules, calculated and simulated predictions compared with scope measurements, automatic checks, and a test report from bench to hover, all open under an explicit hardware licence.
+**How this board compares.** Calculations and simulations are not unique to it: two of the newer designs above publish them too. What this repository has together is a 4-layer board (most of the H743 designs above that state it use 6 or 8 layers), a pin plan checked with ArduPilot's own tool, the design calculations with tests, simulations compared with those calculations, ERC and DRC running in CI, and an explicit hardware licence. The student H743 board shows what goes wrong without a design review (crystal frequency, SD card, compass). What the built boards have and this one does not: a board on the bench.
 
-**Engineering question (not a novelty claim).** On a 36 x 36 mm 4-layer board with two different motion sensors on separate SPI buses and a low-noise sensor supply, how close does the measured gyro noise at rest come to the datasheet values, and does the board meet ArduPilot's 30 m/s² vibration guidance in a hover on a small quad?
+**Engineering question for a built board (not a novelty claim).** On a 36 x 36 mm 4-layer board with two different motion sensors on separate SPI buses and a low-noise sensor supply, how close does the measured gyro noise at rest come to the datasheet values, and does the board meet ArduPilot's 30 m/s² vibration guidance in a hover on a small quad?
 
 ## 8. Drone rules in Pakistan
 
@@ -207,9 +212,10 @@ A newspaper report on an earlier 2024 draft [R2] is superseded by this text. The
 ## 9. Open questions
 
 1. Rules 33 and 41 (see section 8): ask PCAA or the NUST department before placing the order.
-2. Which drone parts I already have (frame, motors, ESC, battery, radio, GPS); this sets the flight-test plan and its cost.
-3. What the NUST lab can lend: bench supply with current limit, oscilloscope, debug probe.
-4. Whether the board fits the Economic (single-sided) assembly option on 36 x 36 mm, or needs a larger board or double-sided assembly ($51.12 setup instead of $8.18).
+2. Which test drone to use (frame, motors, ESC, battery, radio, GPS); this sets the flight-test plan and its cost.
+3. Where to borrow a bench supply with current limit, an oscilloscope and a debug probe.
+
+Settled since: the parts need both sides of the board, so assembly is double-sided (D26).
 
 ## Sources
 
@@ -248,6 +254,7 @@ All accessed 15 Nov 2026.
 - [F12] ArduPilot, ESC issues: https://ardupilot.org/copter/docs/common-esc-issues.html (opened)
 - [F13] ArduPilot `libraries/AP_SerialManager/AP_SerialManager.h` (SerialProtocol_ESCTelemetry = 16, SerialProtocol_RCIN = 23), `MatekH743-bdshot/defaults.parm`, `Pixhawk6X/hwdef.dat` (ICM-45686 and BMI088 SPI settings), `HGLRC_H743_EVO/hwdef.dat` (DPS368 on the DPS310 driver), `AP_InertialSensor_Invensensev3.cpp` (ICM-45686 ID 0xE9): https://github.com/ArduPilot/ardupilot (opened)
 - [F14] ArduPilot `libraries/AP_HAL_ChibiOS/hwdef/scripts/chibios_hwdef.py` and `dma_resolver.py` at commit fe04abb61ecb80e1ac6893f56896690b91041f6f, run locally by `scripts/check_hwdef.py` (opened and run)
+- [F15] Betaflight, DShot protocol: https://betaflight.com/docs/wiki/guides/current/Dshot (opened)
 - [M1] ST, STM32H743VI: https://www.st.com/en/microcontrollers-microprocessors/stm32h743vi.html (opened; DS12110 Rev 11.0, 21 Jan 2026 listed)
 - [M2] ST, STM32H723VG: https://www.st.com/en/microcontrollers-microprocessors/stm32h723vg.html (opened)
 - [M3] ST, STM32F405RG: https://www.st.com/en/microcontrollers-microprocessors/stm32f405rg.html (opened)
@@ -288,6 +295,7 @@ All accessed 15 Nov 2026.
 - [W7] TI TPS7A20 datasheet SBVS338H: https://www.ti.com/lit/ds/symlink/tps7a20.pdf (opened)
 - [W8] TI TPS2116: https://www.ti.com/product/TPS2116 (opened)
 - [W9] TI LM74700-Q1: https://www.ti.com/product/LM74700-Q1 (opened)
+- [W23] TI LM74700-Q1 datasheet SNOSD17G, sections 6.3, 10.1.1.2.3 and 12.1 (input, charge pump and output capacitors, layout): https://www.ti.com/document-viewer/LM74700-Q1/datasheet (opened 31 Dec 2026)
 - [W10] ADI LTC4359: https://www.analog.com/en/products/ltc4359.html (opened)
 - [W11] ST USBLC6-2: https://www.st.com/en/protections-and-emi-filters/usblc6-2.html (opened)
 - [W12] ArduPilot `AP_BattMonitor_Params.cpp` and `AP_BattMonitor_INA2xx.cpp`: https://github.com/ArduPilot/ardupilot (opened)
@@ -327,6 +335,15 @@ All accessed 15 Nov 2026.
 - [O12] ArduPilot, Holybro Kakute H7: https://ardupilot.org/copter/docs/common-holybro-kakuteh7.html (opened)
 - [O13] PX4, Pixhawk 6C: https://docs.px4.io/main/en/flight_controller/pixhawk6c.html (opened)
 - [O14] Holybro Pixhawk 6C: https://holybro.com/products/pixhawk-6c (opened)
+- [O15] SAL-FC: https://github.com/salehali22/SAL-FC (opened)
+- [O16] h743-flight-controller: https://github.com/CK20000/h743-flight-controller (opened)
+- [O17] Dron 01: https://github.com/Adc-alt/flight-controller (opened)
+- [O18] MiniF405-HD: https://github.com/yaswanth-yashu/MiniF405-HD (opened)
 - [R1] PCAA, Civil Unmanned Aircraft Rules 2025: https://pcaa.gov.pk/rules-and-legislation/civil-unmanned-aircraft-rules-2025-1/ (PDF opened, text extracted)
 - [R2] Dawn, 24 June 2024, on the earlier draft: https://www.dawn.com/news/1841590 (secondary)
 - [R3] PCAA portals: https://pcaa.gov.pk/portals (opened)
+- [L1] A. Zonenberg, pcb-checklist, layout section: https://github.com/azonenberg/pcb-checklist (opened 29 Dec 2026; used in `docs/DESIGN_REVIEW.md`)
+- [L2] TDK InvenSense ICM-45686 datasheet DS-000489 Rev 1.1, figure 13, axis directions (opened)
+- [L3] Bosch BMI088 datasheet Rev 1.9, figure 12, axis directions (opened)
+- [L4] Part angles and origins in JLCPCB's position file, read from `placements.py` in kicad-jlcpcb-tools [J6] (opened 29 Dec 2026)
+- [L5] L. McMurchie and C. Ebeling, "PathFinder: a negotiation-based performance-driven router for FPGAs", FPGA 1995 (the method behind `hardware/gen/router.cpp`)

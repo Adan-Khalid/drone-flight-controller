@@ -133,7 +133,7 @@ def main():
                ]),
         symbol("LT8641", "U", "LT8641", "dronefc:ADI_UDC-18_3x4mm_P0.5mm_LT8641",
                "https://www.analog.com/en/products/lt8641.html",
-               "65 V 3.5 A synchronous step-down regulator, UDC 3x4 mm", 17.78, 22.86, [
+               "65 V 3.5 A synchronous step-down regulator, UDC 3x4 mm", 22.86, 22.86, [
                    ("power_in", "4", "VIN1", "L", 0, False),
                    ("power_in", "13", "VIN2", "L", 1, False),
                    ("input", "14", "EN/UV", "L", 3, False),

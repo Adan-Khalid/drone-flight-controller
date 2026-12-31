@@ -66,16 +66,23 @@ def TP(ref, net, sheet, label):
 S = "power"
 add("J1", "Connector_Generic_MountingPin:Conn_01x08_MountingPin", "ESC", JST_SH.format(n=8), S,
     {"1": "VBAT_IN", "2": "GND", "3": "ESC_CUR", "4": "ESC_TLM",
-     "5": "M1_OUT", "6": "M2_OUT", "7": "M3_OUT", "8": "M4_OUT"}, nc=("MP",),
+     "5": "M1_OUT", "6": "M2_OUT", "7": "M3_OUT", "8": "M4_OUT", "MP": "GND"},
     lcsc="C160407", mpn="SM08B-SRSS-TB")
+# battery solder pads beside it: one contact of the connector is rated 1 A, too little for 2S and 3S
+for ref, net, label in (("TP7", "VBAT_IN", "B+"), ("TP8", "GND", "GND")):
+    add(ref, "Connector:TestPoint", label, "dronefc:SolderPad_1.5x2.0mm", S, {"1": net})
 # reverse-battery ideal diode: MOSFET source at the battery, drain at the protected rail
 add("Q1", "Transistor_FET:CSD18543Q3A", "CSD18543Q3A", "dronefc:TI_VSON-8_3.3x3.3mm_P0.65mm_NexFET_GatePad0.47mm",
     S, {"1": "VBAT_IN", "4": "Q1_GATE", "5": "VBAT"}, lcsc="C840100")
 add("U1", "Power_Management:LM74700", "LM74700-Q1", "Package_TO_SOT_SMD:SOT-23-6", S,
     {"1": "U1_VCAP", "2": "GND", "3": "VBAT_IN", "4": "VBAT", "5": "Q1_GATE", "6": "VBAT_IN"},
     lcsc="C2941042", mpn="LM74700QDBVRQ1")
-C("C1", "100n", "U1_VCAP", "VBAT_IN", S)
-add("D1", "Device:D_TVS", "SMBJ30A", "Diode_SMD:D_SMB", S, {"1": "VBAT", "2": "GND"}, lcsc="C83851")
+# TI asks for at least 0.1 uF here after the loss from about 12 V across it, and at least 22 nF at
+# the input (SNOSD17G, section 10.1.1.2.3): 1 uF 25 V and 1 uF 50 V parts already used elsewhere
+C("C1", "1u", "U1_VCAP", "VBAT_IN", S)
+C("C42", "1u", "VBAT_IN", "GND", S, size="0603")
+# one-way clamp, cathode to the battery side
+add("D1", "Device:D_Zener", "SMBJ30A", "Diode_SMD:D_SMB", S, {"1": "VBAT", "2": "GND"}, lcsc="C83851")
 # 5 V buck, values of ADI's 2 MHz 5 V typical application
 C("C2", "4.7u", "VBAT", "GND", S, size="1206")
 C("C3", "1u", "VBAT", "GND", S, size="0603")
@@ -217,7 +224,7 @@ C("C41", "100n", "+3V3", "GND", S)
 # ============================================================================ connectors sheet
 S = "io"
 add("J3", "Connector:USB_C_Receptacle_USB2.0_16P", "USB-C",
-    "Connector_USB:USB_C_Receptacle_HRO_TYPE-C-31-M-12", S,
+    "dronefc:USB_C_Receptacle_HRO_TYPE-C-31-M-12_EdgeTrim", S,
     {"A4": "VBUS", "A1": "GND", "A5": "USB_CC1", "B5": "USB_CC2", "A6": "USB_DP", "B6": "USB_DP",
      "A7": "USB_DM", "B7": "USB_DM", "SH": "GND"}, nc=("A8", "B8"), lcsc="C165948",
     mpn="TYPE-C-31-M-12")
@@ -229,11 +236,11 @@ add("U6", "Power_Protection:USBLC6-2SC6", "USBLC6-2SC6", "Package_TO_SOT_SMD:SOT
 # The CAN port, motor outputs 5 to 8 and the buzzer driver were removed to keep the board on
 # 4 layers at the lowest cost (docs/DECISIONS.md, D31). Their reference numbers are not reused.
 add("J5", "Connector_Generic_MountingPin:Conn_01x06_MountingPin", "TELEM1", JST_GH.format(n=6), S,
-    {"1": "+5V", "2": "TEL1_TX", "3": "TEL1_RX", "4": "TEL1_CTS", "5": "TEL1_RTS", "6": "GND"},
-    nc=("MP",), lcsc="C133065", mpn="SM06B-GHS-TB")
+    {"1": "+5V", "2": "TEL1_TX", "3": "TEL1_RX", "4": "TEL1_CTS", "5": "TEL1_RTS", "6": "GND",
+     "MP": "GND"}, lcsc="C133065", mpn="SM06B-GHS-TB")
 add("J6", "Connector_Generic_MountingPin:Conn_01x06_MountingPin", "GPS1", JST_GH.format(n=6), S,
-    {"1": "+5V", "2": "GPS1_TX", "3": "GPS1_RX", "4": "I2C1_SCL", "5": "I2C1_SDA", "6": "GND"},
-    nc=("MP",), lcsc="C133065", mpn="SM06B-GHS-TB")
+    {"1": "+5V", "2": "GPS1_TX", "3": "GPS1_RX", "4": "I2C1_SCL", "5": "I2C1_SDA", "6": "GND",
+     "MP": "GND"}, lcsc="C133065", mpn="SM06B-GHS-TB")
 R("R25", "1.5k", "I2C1_SCL", "+3V3", S)
 R("R26", "1.5k", "I2C1_SDA", "+3V3", S)
 # receiver (SERIAL7) and TELEM2 (SERIAL2) on solder pads: two JST GH 4-pin connectors did not
